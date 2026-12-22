@@ -149,7 +149,7 @@ function renderEngine(run: Run | undefined): void {
     loading: t(`Le programme COBOL se charge : ${integer(Math.round(loaded / 1000), lang)} ko sur ${size}.`, `The COBOL program is loading: ${integer(Math.round(loaded / 1000), lang)} of ${size} kB.`),
     ready: run
       ? t(`Les 10 000 salaires sont passés dans les deux programmes, dans votre navigateur, en ${integer(Math.round(run.ms), lang)} ms.`, `The 10,000 salaries went through both programs, in your browser, in ${integer(Math.round(run.ms), lang)} ms.`)
-      : t(`Le vrai programme COBOL (${size} ko) est chargé dans la page.`, `The real COBOL program (${size} kB) is loaded in the page.`),
+      : t(`Le programme COBOL, écrit comme en 1975 (${size} ko), est chargé dans la page.`, `The COBOL program, written as in 1975 (${size} kB), is loaded in the page.`),
     unavailable: t("Le programme COBOL n'a pas pu se charger : votre navigateur ou votre réseau l'a refusé. Rechargez la page pour réessayer.", 'The COBOL program could not be loaded: your browser or your network refused it. Reload the page to try again.'),
   }[engine];
   get('#engine').textContent = `${fiction} ${line}`;

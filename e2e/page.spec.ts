@@ -128,3 +128,12 @@ test('English works by link and by button, and nothing scrolls sideways', async 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBe(0);
 });
+
+test('the first screen never claims the program is old or paid real people', async ({ page }) => {
+  for (const lang of ['fr', 'en']) {
+    await page.goto(`/?lang=${lang}`);
+    const text = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+    expect(text).toMatch(lang === 'fr' ? /écrit(?:s)? comme en 1975/ : /written (?:as|for this project)/);
+    expect(text).not.toMatch(/C'est lui qui a payé|paid the people|vrai programme|real COBOL/i);
+  }
+});

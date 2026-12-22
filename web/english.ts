@@ -1,9 +1,9 @@
 /** English copy, by `data-t` name. The French original is the HTML itself. */
 export const english: Record<string, string> = {
-  author: "<strong>Thanh Long TANG</strong> · personal project: rewrite an old payroll program, then check to the cent that nothing changed.",
+  author: "<strong>Thanh Long TANG</strong> · personal project: rewrite a payroll program written as in 1975, then check to the cent that nothing changed.",
   title: 'One cent off. How many people are affected?',
   oldName: 'The old program',
-  oldNote: 'COBOL, a language born in 1959. It paid the people, so it is the reference.',
+  oldNote: 'COBOL, a language born in 1959. A program written for this project, in the style of 1975: it is the reference.',
   newName: 'Its modern rewrite',
   newNote: 'TypeScript. Same rules, written the way we would write them today.',
   brut: 'Gross salary',
