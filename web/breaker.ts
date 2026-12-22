@@ -14,7 +14,7 @@ const TRIES = 10_000;
 const PRESETS: [mutant: string, fr: string, en: string][] = [
   ['complement-rounded', 'Arrondir la complémentaire', 'Round the top-up pension'],
   ['retraite-float', 'Compter la retraite en nombres JavaScript', 'Use JavaScript numbers for the pension'],
-  ['ceiling-inclusive', 'Écrire « supérieur ou égal » au plafond', 'Write "greater or equal" at the ceiling'],
+  ['ceiling-inclusive', 'Écrire « supérieur ou égal » au plafond', 'Write “greater or equal” at the ceiling'],
 ];
 
 type Outcome =
@@ -97,7 +97,7 @@ export function startBreaker(): { load: (mutant: string) => void } {
       case 'inside':
         verdict.replaceChildren(
           headline(t('Le bulletin est bon, mais pas le calcul.', 'The payslip is right, the working is not.')),
-          paragraph(t(`Aucune ligne imprimée ne change, mais la valeur intermédiaire « ${outcome.field} » n'est plus celle du COBOL dès l'essai ${integer(outcome.rank, lang)}.`, `No printed line changes, but the intermediate value "${outcome.field}" is no longer the COBOL one from try ${integer(outcome.rank, lang)}.`)),
+          paragraph(t(`Aucune ligne imprimée ne change, mais la valeur intermédiaire « ${outcome.field} » n'est plus celle du COBOL dès l'essai ${integer(outcome.rank, lang)}.`, `No printed line changes, but the intermediate value “${outcome.field}” is no longer the COBOL one from try ${integer(outcome.rank, lang)}.`)),
         );
         break;
       case 'differs':

@@ -17,13 +17,14 @@ const english: Record<string, string> = {
   net: 'Net pay',
   sayStart: 'Both programs will work out 10,000 salaries, from {from} to {to}, right here in your browser.',
   countLabel: 'wrong payslips out of 10,000',
-  fieldCaption: 'One square per salary: one more euro on each row, one more cent on each column.',
+  fieldCaption: 'One square per salary. One row per euro, one column per cent.',
   vExpress: 'Quick rewrite',
   vSoignee: 'Careful rewrite',
   vTraduction: 'Proved translation',
   engineIdle: 'Fictional payroll: rates, ceiling and employees are invented. The COBOL program ({kilobytes} kB) is loading.',
   stoneTitle: 'The same text, three times',
   stoneLead: 'The Rosetta Stone carries one decree in three scripts; comparing them is how hieroglyphs were read. Here each payroll rule is written three times: in COBOL, in plain English, in TypeScript. Touch one.',
+  scriptWords: 'English',
   whole: 'Read both programs in full',
   trapsTitle: 'Six traps, and the smallest salary that falls into each',
   trapsLead: 'I put these mistakes back into the good translation, one at a time. The test bench found them all, then shrank each case to the simplest one: often a salary of a few cents that you can work out by hand.',
@@ -32,9 +33,9 @@ const english: Record<string, string> = {
   codeLabel: 'Translation of PAIE, in JavaScript',
   tryIt: 'Look for a disagreement',
   reset: 'Put the good translation back',
-  proveTitle: 'What "prove" means here',
+  proveTitle: 'What “prove” means here',
   proveText: `<p>This is proof by testing, not a mathematical demonstration. {tested} fictional employees went through both programs: {boundaries} at the limits (zero, maximum, one cent either side of the ceiling and of the brackets), {random} drawn at random with a draw anyone can repeat. Eleven amounts compared per employee. {wrong} differences.</p>
-<p>To know whether the test bench sees clearly, I planted {planted} mistakes in the translation. It finds {detected}. The other {survivors} write "greater or equal" instead of "greater" where both formulas give the same amount: they change no payslip.</p>
+<p>To know whether the test bench sees clearly, I planted {planted} mistakes in the translation. It finds {detected}. The other {survivors} write “greater or equal” instead of “greater” where both formulas give the same amount: they change no payslip.</p>
 <p>COBOL is the reference because it is what paid people, not because it counts better. Where it is wrong, the translation is wrong in the same way and says so; fixing it is a separate decision.</p>
 <h3>What is not covered</h3>
 <p>A damaged file (letters where digits should be), a tax share below 1, and the other subjects of a real migration: dates, indexed files, chains of programs. The compiler is GnuCOBOL 3.2; a large IBM system may differ on details. The program itself was written for this project, in the style of the 1970s.</p>`,
@@ -66,7 +67,7 @@ function show(next: Lang): void {
   document.title = titles[next];
   for (const element of document.querySelectorAll<HTMLElement>('[data-t]')) {
     const key = element.dataset.t!;
-    element.innerHTML = next === 'fr' ? french.get(key)! : fill(english[key]!, 'en');
+    element.innerHTML = next === 'fr' ? french.get(key)! : typography(fill(english[key]!, 'en'), 'en');
   }
   const toggle = document.querySelector<HTMLButtonElement>('#lang')!;
   toggle.textContent = next === 'fr' ? 'English' : 'Français';

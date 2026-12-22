@@ -88,8 +88,8 @@ function sentence(): string {
     );
   }
   return t(
-    `Même les règles que personne n'avait écrites ont été traduites. ${known.tested} autres salariés fictifs, limites comprises : aucun écart. C'est vérifié par l'essai, pas démontré.`,
-    `Even the rules nobody had written down were translated. ${known.tested} other fictional employees, limits included: no difference. This is checked by testing, not mathematically proved.`,
+    `Chaque coupe et chaque arrondi du COBOL ont été traduits tels quels. Sur ${known.tested} autres salariés fictifs, limites comprises : aucun écart. C'est vérifié par l'essai, pas démontré.`,
+    `Every cut and every rounding of the COBOL was translated as it stands. On ${known.tested} other fictional employees, limits included: no difference. This is checked by testing, not mathematically proved.`,
   );
 }
 
@@ -128,7 +128,7 @@ function render(): void {
   const proved = version === 'traduction' && run;
   get('#new-name').textContent = proved ? t('Sa traduction prouvée', 'Its proved translation') : t('Sa réécriture moderne', 'Its modern rewrite');
   get('#new-note').textContent = proved
-    ? t('TypeScript. Chaque coupe et chaque arrondi du COBOL y sont.', 'TypeScript. Every cut and every rounding of the COBOL is there.')
+    ? t('TypeScript. Écrite règle par règle, puis comparée au COBOL.', 'TypeScript. Written rule by rule, then compared with COBOL.')
     : t("TypeScript. Mêmes règles, écrites comme on les écrirait aujourd'hui.", 'TypeScript. Same rules, written the way we would write them today.');
   get('#field').setAttribute(
     'aria-label',

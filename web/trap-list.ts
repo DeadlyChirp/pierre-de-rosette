@@ -60,7 +60,7 @@ export const TRAPS: Trap[] = [
     line: 'brut',
     fr: ['Le signe caché dans une lettre', "Dans le fichier, le dernier chiffre et le signe partagent un caractère : A vaut +1, J vaut −1. Lu comme du texte, le rappel perd son dernier chiffre et son signe."],
     en: ['The sign hidden in a letter', 'In the file, the last digit and the sign share one character: A means +1, J means −1. Read as text, the adjustment loses its last digit and its sign.'],
-    input: (e, amount) => [`rappel de ${amount(e.regul)}, écrit « 00000A »`, `adjustment of ${amount(e.regul)}, written "00000A"`],
+    input: (e, amount) => [`rappel de ${amount(e.regul)}, écrit « 00000A »`, `adjustment of ${amount(e.regul)}, written “00000A”`],
   },
 ];
 

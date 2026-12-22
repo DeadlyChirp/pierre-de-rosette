@@ -14,7 +14,7 @@
   </head>
   <body>
     <main>
-      <section class="paper opening" id="paie">
+      <section class="opening" id="paie">
         <header>
           <p data-t="author"><strong>Thanh Long TANG</strong> · projet personnel : réécrire un vieux programme de paie, puis vérifier au centime près que rien n'a changé.</p>
           <button type="button" id="lang" lang="en" aria-label="Read this page in English">English</button>
@@ -56,7 +56,7 @@
           <figure class="everyone">
             <p class="count"><output id="count">?</output> <span id="count-label" data-t="countLabel">bulletins faux sur 10 000</span></p>
             <canvas id="field" width="600" height="600" tabindex="0" role="img" aria-label="Dix mille salaires, un carré par salaire."></canvas>
-            <figcaption data-t="fieldCaption">Un carré par salaire : un euro de plus à chaque ligne, un centime de plus à chaque colonne.</figcaption>
+            <figcaption data-t="fieldCaption">Un carré par salaire. Une ligne par euro, une colonne par centime.</figcaption>
             <div class="versions" id="versions" role="group" aria-label="Versions comparées au COBOL">
               <button type="button" data-version="express" aria-pressed="false"><span data-t="vExpress">Réécriture rapide</span> <b>?</b></button>
               <button type="button" data-version="soignee" aria-pressed="false"><span data-t="vSoignee">Réécriture soignée</span> <b>?</b></button>
@@ -71,6 +71,7 @@
         <div class="slab">
           <h2 data-t="stoneTitle">Trois fois le même texte</h2>
           <p class="lead" data-t="stoneLead">La pierre de Rosette porte un seul décret en trois écritures ; c'est en les comparant qu'on a lu les hiéroglyphes. Ici, chaque règle de paie est écrite trois fois : en COBOL, en français, en TypeScript. Touchez-en une.</p>
+          <div class="scripts" aria-hidden="true"><span>COBOL</span><span data-t="scriptWords">Français</span><span>TypeScript</span></div>
           <ol class="rules" id="rules"></ol>
           <details>
             <summary data-t="whole">Lire les deux programmes en entier</summary>
@@ -79,13 +80,13 @@
         </div>
       </section>
 
-      <section class="paper" id="pieges">
+      <section id="pieges">
         <h2 data-t="trapsTitle">Six pièges, et le plus petit salaire qui tombe dedans</h2>
         <p class="lead" data-t="trapsLead">J'ai remis une à une ces erreurs dans la bonne traduction. Le banc d'essai les a toutes trouvées, puis il a réduit chaque cas au plus simple : souvent un salaire de quelques centimes, qu'on peut refaire à la main.</p>
         <ol class="traps" id="traps"></ol>
       </section>
 
-      <section class="paper" id="casser">
+      <section id="casser">
         <h2 data-t="breakTitle">Cassez la preuve</h2>
         <p class="lead" data-t="breakLead">Voici la traduction. Changez ce que vous voulez : le COBOL et votre version recalculent les mêmes salariés, et le plus petit désaccord s'affiche. Votre code reste dans votre navigateur.</p>
         <div class="presets" id="presets"></div>
@@ -98,7 +99,7 @@
         <div class="verdict" id="verdict" role="status"></div>
       </section>
 
-      <section class="paper" id="prouver">
+      <section id="prouver">
         <h2 data-t="proveTitle">Ce que « prouver » veut dire ici</h2>
         <div class="columns">
           <div data-t="proveText">
@@ -118,7 +119,7 @@
       </section>
     </main>
 
-    <footer class="paper">
+    <footer>
       <p data-t="footerWho">Projet personnel de Thanh Long TANG, réalisé avec l'aide d'une IA en décembre 2026. Calculés en direct dans votre navigateur : les 10 000 bulletins, les pièges rejoués et vos propres essais. Enregistrés le {date} : la campagne de {tested} salariés, les erreurs plantées et le comptage des branches.</p>
       <p data-t="footerLicence">Le module COBOL ({zipped} ko compressé) contient la bibliothèque d'exécution de <a href="https://gnucobol.sourceforge.io/">GnuCOBOL 3.2</a> et <a href="https://gmplib.org/">GMP 6.3.0</a>, sous licence LGPL, et <a href="https://github.com/WebAssembly/wasi-libc">wasi-libc</a> ; il est produit par <a href="https://www.npmjs.com/package/@live-codes/cobol-wasm">@live-codes/cobol-wasm</a>, dont la <a href="https://github.com/seo-rii/wasm-llvm">recette est publique</a>. <a href="./licences.txt">Licences complètes</a>. Polices Hepta Slab, Zilla Slab et Courier Prime, licence OFL.</p>
     </footer>

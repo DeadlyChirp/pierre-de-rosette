@@ -3,20 +3,21 @@ export type Lang = 'fr' | 'en';
 const NARROW = '\u202f';
 const HARD = '\u00a0';
 
-/** French punctuation takes a no-break space. English copy is left alone. */
+/** Curved apostrophes, and in French the no-break spaces that punctuation asks for. */
 export function typography(text: string, lang: Lang): string {
-  if (lang !== 'fr') return text;
-  return text
+  const curved = text.replace(/(\p{L})'/gu, '$1’');
+  if (lang !== 'fr') return curved;
+  return curved
     .replace(/ ([?!;])/g, `${NARROW}$1`)
     .replace(/ (:)/g, `${HARD}$1`)
     .replace(/« /g, `«${HARD}`)
     .replace(/ »/g, `${HARD}»`)
-    .replace(/(\d) (\d{3})(?!\d)/g, `$1${NARROW}$2`)
+    .replace(/(\d) (\d{3})(?!\d)/g, `$1${HARD}$2`)
     .replace(/(\d) (€|%|ms|ko)/g, `$1${HARD}$2`);
 }
 
 export function integer(value: number, lang: Lang): string {
-  const grouped = String(Math.abs(value)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'fr' ? NARROW : ',');
+  const grouped = String(Math.abs(value)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'fr' ? HARD : ',');
   return (value < 0 ? '−' : '') + grouped;
 }
 
