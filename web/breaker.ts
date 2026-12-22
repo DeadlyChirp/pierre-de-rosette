@@ -62,6 +62,7 @@ export function startBreaker(): { load: (mutant: string) => void } {
       say(error instanceof CodeError ? { kind: 'code', error } : { kind: 'engine', reason: String(error) });
     } finally {
       box.close();
+      verdict.scrollIntoView({ block: 'nearest' });
     }
   }
 
@@ -77,7 +78,7 @@ export function startBreaker(): { load: (mutant: string) => void } {
     verdict.dataset.kind = outcome.kind;
     switch (outcome.kind) {
       case 'idle':
-        verdict.replaceChildren();
+        verdict.replaceChildren(paragraph(t("Le résultat s'affichera ici : le plus petit salarié sur lequel les deux programmes ne sont pas d'accord, ou rien si aucun n'est trouvé.", 'The result will appear here: the smallest employee on whom the two programs disagree, or nothing if none is found.'), 'waiting'));
         break;
       case 'busy':
         verdict.replaceChildren(paragraph(t('Les deux programmes calculent…', 'Both programs are working…')));

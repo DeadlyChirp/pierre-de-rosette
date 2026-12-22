@@ -10,7 +10,12 @@ function code(lines: Line[], language: string, label: string): HTMLElement {
   for (const { mark, text } of lines) {
     const row = document.createElement('span');
     row.dataset.mark = mark;
-    row.textContent = `${text}\n`;
+    // COBOL names contain hyphens: each name stays in one piece when the line wraps.
+    for (const piece of text.split(/(\s+)/)) {
+      if (!piece.includes('-') || piece === '-') row.append(piece);
+      else row.append(Object.assign(document.createElement('b'), { textContent: piece }));
+    }
+    row.append('\n');
     pre.append(row);
   }
   return pre;

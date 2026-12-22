@@ -78,7 +78,7 @@ test('an endless loop is stopped and the page still answers', async ({ page }) =
   await page.locator('#try').click();
   await expect(page.locator('#verdict')).toHaveAttribute('data-kind', 'code', { timeout: 15_000 });
   await page.locator('#reset').click();
-  await expect(page.locator('#verdict')).toBeEmpty();
+  await expect(page.locator('#verdict')).toHaveAttribute('data-kind', 'idle');
 });
 
 test('code that throws is reported in the page', async ({ page }) => {

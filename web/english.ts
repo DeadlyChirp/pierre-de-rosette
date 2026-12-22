@@ -1,0 +1,42 @@
+/** English copy, by `data-t` name. The French original is the HTML itself. */
+export const english: Record<string, string> = {
+  author: "<strong>Thanh Long TANG</strong> · personal project: rewrite an old payroll program, then check to the cent that nothing changed.",
+  title: 'One cent off. How many people are affected?',
+  oldName: 'The old program',
+  oldNote: 'COBOL, a language born in 1959. It paid the people, so it is the reference.',
+  newName: 'Its modern rewrite',
+  newNote: 'TypeScript. Same rules, written the way we would write them today.',
+  brut: 'Gross salary',
+  retraite: 'Pension',
+  complement: 'Top-up<span class="wide"> pension</span>',
+  solidarite: 'Solidarity',
+  impot: 'Income tax',
+  net: 'Net pay',
+  sayStart: 'Both programs will work out 10,000 salaries, from {from} to {to}, right here in your browser.',
+  countLabel: 'wrong payslips out of 10,000',
+  fieldCaption: 'One square per salary. One row per euro, one column per cent.',
+  vExpress: 'Quick rewrite',
+  vSoignee: 'Careful rewrite',
+  vTraduction: 'Proved translation',
+  engineIdle: 'Fictional payroll: rates, ceiling and employees are invented. The COBOL program ({kilobytes} kB) is loading.',
+  stoneTitle: 'The same text, three times',
+  stoneLead: 'The Rosetta Stone carries one decree in three scripts; comparing them is how hieroglyphs were read. Here each payroll rule is written three times: in COBOL, in plain English, in TypeScript. Touch one.',
+  scriptWords: 'English',
+  whole: 'Read both programs in full',
+  trapsTitle: 'Six traps, and the smallest salary that falls into each',
+  trapsLead: 'I put these mistakes back into the good translation, one at a time. The test bench found them all, then shrank each case to the simplest one: often a salary of a few cents that you can work out by hand.',
+  breakTitle: 'Break the proof',
+  breakLead: 'This is the translation. Change whatever you like: COBOL and your version work on the same employees again, and the smallest disagreement comes up. Your code stays in your browser.',
+  codeLabel: 'The translation, in JavaScript',
+  tryIt: 'Look for a disagreement',
+  reset: 'Put the good translation back',
+  proveTitle: 'What “prove” means here',
+  proveText: `<p>This is proof by testing, not a mathematical demonstration. {tested} fictional employees went through both programs: {boundaries} at the limits (zero, maximum, one cent either side of the ceiling and of the brackets), {random} drawn at random with a draw anyone can repeat. Eleven values compared per employee. {wrong} differences.</p>
+<p>To know whether the test bench sees clearly, I planted {planted} mistakes in the translation. It finds {detected}. The other {survivors} write “greater or equal” instead of “greater” where both formulas give the same amount: they change no payslip.</p>
+<p>COBOL is the reference because it is what paid people, not because it counts better. Where it is wrong, the translation is wrong in the same way and says so; fixing it is a separate decision.</p>
+<h3>What is not covered</h3>
+<p>A damaged file (letters where digits should be), a tax share below 1, and the other subjects of a real migration: dates, indexed files, chains of programs. The compiler is GnuCOBOL 3.2; a large IBM system may differ on details. The program itself was written for this project, in the style of the 1970s.</p>`,
+  coverCaption: 'Times each branch of the COBOL program was run',
+  footerWho: 'Personal project by Thanh Long TANG, built with AI assistance in December 2026. Computed live in your browser: the 10,000 payslips, the replayed traps and your own attempts. Recorded on {date}: the campaign of {tested} employees, the planted mistakes and the branch counts.',
+  footerLicence: 'The COBOL module ({zipped} kB compressed) contains the run-time library of <a href="https://gnucobol.sourceforge.io/">GnuCOBOL 3.2</a> and <a href="https://gmplib.org/">GMP 6.3.0</a>, under the LGPL, and <a href="https://github.com/WebAssembly/wasi-libc">wasi-libc</a>; it is built with <a href="https://www.npmjs.com/package/@live-codes/cobol-wasm">@live-codes/cobol-wasm</a>, whose <a href="https://github.com/seo-rii/wasm-llvm">recipe is public</a>. <a href="./licences.txt">Full licences</a>. Hepta Slab, Zilla Slab and Courier Prime fonts, OFL licence.',
+};

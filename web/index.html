@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Pierre de Rosette : un vieux programme de paie, réécrit et vérifié au centime</title>
     <meta name="description" content="Un programme COBOL et sa traduction en TypeScript tournent côte à côte dans la page. Chaque écart est trouvé, réduit au plus petit exemple et expliqué." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Un centime d'écart. Combien de salariés sont touchés ?" />
+    <meta property="og:description" content="Un vieux programme COBOL et sa réécriture paient dix mille personnes, côte à côte, dans votre navigateur." />
     <meta name="theme-color" content="#f7faf1" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="preload" href="./fonts/hepta-slab-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -25,7 +28,7 @@
             <h1 data-t="title">Un centime d'écart. Combien de salariés sont touchés ?</h1>
             <div class="slips">
               <table class="slip" id="slip-cobol">
-                <caption><b data-t="oldName">L'ancien programme</b> <span data-t="oldNote">COBOL. La référence : c'est ce qui a été payé.</span></caption>
+                <caption><b data-t="oldName">L'ancien programme</b> <span data-t="oldNote">COBOL, langage né en 1959. C'est lui qui a payé les gens : il fait foi.</span></caption>
                 <tbody>
                   <tr><th scope="row" data-t="brut">Salaire brut</th><td data-cell="cobol-brut">{cobol-brut}</td></tr>
                   <tr><th scope="row" data-t="retraite">Retraite</th><td data-cell="cobol-retraite">{cobol-retraite}</td></tr>
@@ -56,7 +59,7 @@
 
           <figure class="everyone">
             <p class="count"><output id="count">?</output> <span id="count-label" data-t="countLabel">bulletins faux sur 10 000</span></p>
-            <canvas id="field" width="600" height="600" tabindex="0" role="img" aria-label="Dix mille salaires, un carré par salaire."></canvas>
+            <canvas id="field" width="600" height="600" tabindex="0" role="application" aria-label="Dix mille salaires, un carré par salaire."></canvas>
             <figcaption data-t="fieldCaption">Un carré par salaire. Une ligne par euro, une colonne par centime.</figcaption>
             <div class="versions" id="versions" role="group" aria-label="Versions comparées au COBOL">
               <button type="button" data-version="express" aria-pressed="false"><span data-t="vExpress">Réécriture rapide</span> <b>?</b></button>
@@ -90,20 +93,24 @@
         <h2 data-t="breakTitle">Cassez la preuve</h2>
         <p class="lead" data-t="breakLead">Voici la traduction. Changez ce que vous voulez : le COBOL et votre version recalculent les mêmes salariés, et le plus petit désaccord s'affiche. Votre code reste dans votre navigateur.</p>
         <div class="presets" id="presets"></div>
-        <label for="code" class="label" data-t="codeLabel">Traduction de PAIE, en JavaScript</label>
-        <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" rows="24"></textarea>
-        <div class="act">
-          <button type="button" class="stamp" id="try" data-t="tryIt">Chercher un désaccord</button>
-          <button type="button" class="plain" id="reset" data-t="reset">Remettre la bonne traduction</button>
+        <div class="bench">
+          <div class="editor">
+            <label for="code" data-t="codeLabel">La traduction, en JavaScript</label>
+            <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+            <div class="act">
+              <button type="button" class="stamp" id="try" data-t="tryIt">Chercher un désaccord</button>
+              <button type="button" class="plain" id="reset" data-t="reset">Remettre la bonne traduction</button>
+            </div>
+          </div>
+          <div class="verdict" id="verdict" role="status"></div>
         </div>
-        <div class="verdict" id="verdict" role="status"></div>
       </section>
 
       <section id="prouver">
         <h2 data-t="proveTitle">Ce que « prouver » veut dire ici</h2>
         <div class="columns">
           <div data-t="proveText">
-            <p>C'est une preuve par l'essai, pas une démonstration mathématique. {tested} salariés fictifs sont passés dans les deux programmes : {boundaries} aux limites (zéro, maximum, un centime de part et d'autre du plafond et des tranches), {random} tirés au hasard avec un tirage qu'on peut refaire. Onze montants comparés par salarié. {wrong} écart.</p>
+            <p>C'est une preuve par l'essai, pas une démonstration mathématique. {tested} salariés fictifs sont passés dans les deux programmes : {boundaries} aux limites (zéro, maximum, un centime de part et d'autre du plafond et des tranches), {random} tirés au hasard avec un tirage qu'on peut refaire. Onze valeurs comparées par salarié. {wrong} écart.</p>
             <p>Pour savoir si le banc d'essai voit clair, j'ai planté {planted} erreurs dans la traduction. Il en trouve {detected}. Les {survivors} autres écrivent « supérieur ou égal » à la place de « supérieur », là où les deux formules donnent le même montant : elles ne changent aucun bulletin.</p>
             <p>Le COBOL sert de référence parce que c'est lui qui a payé les gens, pas parce qu'il compte mieux. Quand il se trompe, la traduction se trompe pareil et le signale ; corriger est une autre décision.</p>
             <h3>Ce qui n'est pas couvert</h3>

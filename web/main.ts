@@ -77,8 +77,8 @@ function sentence(): string {
   if (!run) return t(`Les deux programmes vont calculer 10 000 salaires, de ${known.from} à ${known.to}, ici, dans votre navigateur.`, `Both programs will work out 10,000 salaries, from ${known.from} to ${known.to}, right here in your browser.`);
   if (version === 'express') {
     return t(
-      `Presque toujours un centime. Et la rayure n'est pas un hasard : sans le mot ROUNDED (« arrondi »), COBOL coupe après le centime ; la réécriture, elle, arrondit.`,
-      `Nearly always one cent. And the stripes are no accident: without the word ROUNDED, COBOL cuts after the cent; the rewrite rounds.`,
+      `Presque toujours un centime. Et la rayure n'est pas un hasard : sans le mot ROUNDED (« arrondi »), COBOL coupe après le centime ; la réécriture, elle, arrondit. On recommence, règle par règle ?`,
+      `Nearly always one cent. And the stripes are no accident: without the word ROUNDED, COBOL cuts after the cent; the rewrite rounds. Shall we start again, rule by rule?`,
     );
   }
   if (version === 'soignee') {

@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { describe, expect, test } from 'vitest';
 import mutations from '../results/mutations.json';
 import { MUTANTS } from '../src/harness/mutants.ts';
+import { english } from '../web/english.ts';
 import { amount, typography } from '../web/format.ts';
 import { fill } from '../web/numbers.ts';
 import { cobolLines, RULES, translationLines } from '../web/stone-rules.ts';
@@ -42,6 +43,12 @@ describe('the traps', () => {
 describe('the copy', () => {
   test('every number asked by the French page exists', () => {
     expect(fill(html, 'fr')).not.toMatch(/\{[\w-]+\}/);
+  });
+  test('both languages have the same pieces and the same numbers', () => {
+    const french = new Map([...html.matchAll(/<(\w+)[^>]*\bdata-t="(\w+)"[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => [m[2]!, m[3]!]));
+    expect(Object.keys(english).sort()).toEqual([...french.keys()].sort());
+    const asked = (text: string) => [...text.matchAll(/\{([\w-]+)\}/g)].map((m) => m[1]!).sort();
+    for (const [key, text] of french) expect(asked(english[key]!), key).toEqual(asked(text));
   });
   test('an unknown number stops the build', () => {
     expect(() => fill('{nothing}', 'fr')).toThrow(/nothing/);

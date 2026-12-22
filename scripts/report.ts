@@ -56,3 +56,9 @@ EN: Pierre de Rosette, a COBOL program moved to TypeScript and checked to the ce
 `,
 );
 console.log('README.md and SUMMARY.md updated');
+
+/** The notes are written by hand: say so when a number in them is out of date. */
+const notes = await readFile(new URL('NOTES.md', root), 'utf8');
+const quoted = [tested, page.express, campaign.boundaries, campaign.random, Math.max(...(campaign.ranges as Row[]).map((r) => r.soignee))].map(fr);
+const missing = [...quoted, `cài ${mutations.planted} lỗi`, `tìm ra ${mutations.detected}`].filter((text) => !notes.includes(text));
+if (missing.length > 0) throw new Error(`NOTES.md is out of date, missing: ${missing.join(', ')}`);
