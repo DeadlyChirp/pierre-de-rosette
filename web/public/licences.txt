@@ -1,0 +1,12 @@
+Pierre de Rosette: third-party software shipped with this page
+
+paie.wasm is cobol/PAIE.cbl (MIT) translated by GnuCOBOL 3.2 and linked with:
+- libcob, the GnuCOBOL 3.2 run-time library: LGPL-3.0-or-later. Source: https://sourceforge.net/projects/gnucobol/files/gnucobol/3.2/
+- GMP 6.3.0: LGPL-3.0-or-later (dual with GPL-2.0-or-later). Source: https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz
+- wasi-libc: MIT and Apache-2.0 WITH LLVM-exception. Source: https://github.com/WebAssembly/wasi-libc
+- compiler-rt builtins (LLVM): Apache-2.0 WITH LLVM-exception. Source: https://github.com/llvm/llvm-project
+The GnuCOBOL compiler (GPL-3.0-or-later) is used at build time only and is not shipped.
+Build recipe and patches of these libraries: https://github.com/seo-rii/wasm-llvm (producer/cobol-browser).
+To replace libcob or GMP with your own version, rebuild the program from the project sources: pnpm install, then pnpm cobol.
+
+Fonts, SIL Open Font License 1.1: Hepta Slab, Zilla Slab, Courier Prime.

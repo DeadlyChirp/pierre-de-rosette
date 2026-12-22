@@ -37,7 +37,7 @@ async function build(source: string, flags: string[]): Promise<Uint8Array> {
   const started = performance.now();
   const result = await compiler.compile({ code: source, fileName: 'program.cob', sourceFormat: 'fixed', compileArgs: ['-fsign=EBCDIC', ...flags] });
   if (!result.success || !result.artifact) throw new Error(result.stdout || result.stderr);
-  console.log(`cobc ${flags.join(' ')}: ${result.artifact.bytes.length} bytes in ${Math.round(performance.now() - started)} ms`);
+  console.log(`cobc ${flags.join(' ')}: ${result.artifact.bytes.byteLength} bytes in ${Math.round(performance.now() - started)} ms`);
   return withoutCustomSections(result.artifact.bytes as Uint8Array);
 }
 

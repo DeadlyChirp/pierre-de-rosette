@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pierre de Rosette : un vieux programme de paie, réécrit et vérifié au centime</title>
+    <meta name="description" content="Un programme COBOL et sa traduction en TypeScript tournent côte à côte dans la page. Chaque écart est trouvé, réduit au plus petit exemple et expliqué." />
+    <meta name="theme-color" content="#f7faf1" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./fonts/hepta-slab-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/zilla-slab-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="paper opening" id="paie">
+        <header>
+          <p data-t="author"><strong>Thanh Long TANG</strong> · projet personnel : réécrire un vieux programme de paie, puis vérifier au centime près que rien n'a changé.</p>
+          <button type="button" id="lang" lang="en" aria-label="Read this page in English">English</button>
+        </header>
+
+        <div class="desk">
+          <div class="question">
+            <h1 data-t="title">Un centime d'écart. Combien de salariés sont touchés ?</h1>
+            <div class="slips">
+              <table class="slip" id="slip-cobol">
+                <caption><b data-t="oldName">L'ancien programme</b> <span data-t="oldNote">COBOL. La référence : c'est ce qui a été payé.</span></caption>
+                <tbody>
+                  <tr><th scope="row" data-t="brut">Salaire brut</th><td data-cell="cobol-brut">{cobol-brut}</td></tr>
+                  <tr><th scope="row" data-t="retraite">Retraite</th><td data-cell="cobol-retraite">{cobol-retraite}</td></tr>
+                  <tr><th scope="row" data-t="complement">Complémentaire</th><td data-cell="cobol-complement">{cobol-complement}</td></tr>
+                  <tr><th scope="row" data-t="solidarite">Solidarité</th><td data-cell="cobol-solidarite">{cobol-solidarite}</td></tr>
+                  <tr><th scope="row" data-t="impot">Impôt</th><td data-cell="cobol-impot">{cobol-impot}</td></tr>
+                  <tr class="net"><th scope="row" data-t="net">Net à payer</th><td data-cell="cobol-net">{cobol-net}</td></tr>
+                </tbody>
+              </table>
+              <table class="slip" id="slip-ts">
+                <caption><b id="new-name" data-t="newName">Sa réécriture moderne</b> <span id="new-note" data-t="newNote">TypeScript. Mêmes règles, écrites comme on les écrirait aujourd'hui.</span></caption>
+                <tbody>
+                  <tr><th scope="row" data-t="brut">Salaire brut</th><td data-cell="ts-brut">{ts-brut}</td></tr>
+                  <tr><th scope="row" data-t="retraite">Retraite</th><td data-cell="ts-retraite">{ts-retraite}</td></tr>
+                  <tr><th scope="row" data-t="complement">Complémentaire</th><td data-cell="ts-complement" class="off">{ts-complement}</td></tr>
+                  <tr><th scope="row" data-t="solidarite">Solidarité</th><td data-cell="ts-solidarite">{ts-solidarite}</td></tr>
+                  <tr><th scope="row" data-t="impot">Impôt</th><td data-cell="ts-impot">{ts-impot}</td></tr>
+                  <tr class="net"><th scope="row" data-t="net">Net à payer</th><td data-cell="ts-net" class="off">{ts-net}</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="act">
+              <button type="button" class="stamp" id="go">Payer tout le monde</button>
+              <p id="say" role="status" data-t="sayStart">Les deux programmes vont calculer 10 000 salaires, de {from} à {to}, ici, dans votre navigateur.</p>
+            </div>
+          </div>
+
+          <figure class="everyone">
+            <p class="count"><output id="count">?</output> <span id="count-label" data-t="countLabel">bulletins faux sur 10 000</span></p>
+            <canvas id="field" width="600" height="600" tabindex="0" role="img" aria-label="Dix mille salaires, un carré par salaire."></canvas>
+            <figcaption data-t="fieldCaption">Un carré par salaire : un euro de plus à chaque ligne, un centime de plus à chaque colonne.</figcaption>
+            <div class="versions" id="versions" role="group" aria-label="Versions comparées au COBOL">
+              <button type="button" data-version="express" aria-pressed="false"><span data-t="vExpress">Réécriture rapide</span> <b>?</b></button>
+              <button type="button" data-version="soignee" aria-pressed="false"><span data-t="vSoignee">Réécriture soignée</span> <b>?</b></button>
+              <button type="button" data-version="traduction" aria-pressed="false"><span data-t="vTraduction">Traduction prouvée</span> <b>?</b></button>
+            </div>
+          </figure>
+        </div>
+        <p class="small" id="engine" role="status" data-t="engineIdle">Paie fictive : taux, plafond et salariés sont inventés. Le programme COBOL ({kilobytes} ko) se charge.</p>
+      </section>
+
+      <section class="basalt" id="pierre">
+        <div class="slab">
+          <h2 data-t="stoneTitle">Trois fois le même texte</h2>
+          <p class="lead" data-t="stoneLead">La pierre de Rosette porte un seul décret en trois écritures ; c'est en les comparant qu'on a lu les hiéroglyphes. Ici, chaque règle de paie est écrite trois fois : en COBOL, en français, en TypeScript. Touchez-en une.</p>
+          <ol class="rules" id="rules"></ol>
+          <details>
+            <summary data-t="whole">Lire les deux programmes en entier</summary>
+            <div class="whole"><pre id="whole-cobol" tabindex="0"></pre><pre id="whole-ts" tabindex="0"></pre></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="paper" id="pieges">
+        <h2 data-t="trapsTitle">Six pièges, et le plus petit salaire qui tombe dedans</h2>
+        <p class="lead" data-t="trapsLead">J'ai remis une à une ces erreurs dans la bonne traduction. Le banc d'essai les a toutes trouvées, puis il a réduit chaque cas au plus simple : souvent un salaire de quelques centimes, qu'on peut refaire à la main.</p>
+        <ol class="traps" id="traps"></ol>
+      </section>
+
+      <section class="paper" id="casser">
+        <h2 data-t="breakTitle">Cassez la preuve</h2>
+        <p class="lead" data-t="breakLead">Voici la traduction. Changez ce que vous voulez : le COBOL et votre version recalculent les mêmes salariés, et le plus petit désaccord s'affiche. Votre code reste dans votre navigateur.</p>
+        <div class="presets" id="presets"></div>
+        <label for="code" class="label" data-t="codeLabel">Traduction de PAIE, en JavaScript</label>
+        <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" rows="24"></textarea>
+        <div class="act">
+          <button type="button" class="stamp" id="try" data-t="tryIt">Chercher un désaccord</button>
+          <button type="button" class="plain" id="reset" data-t="reset">Remettre la bonne traduction</button>
+        </div>
+        <div class="verdict" id="verdict" role="status"></div>
+      </section>
+
+      <section class="paper" id="prouver">
+        <h2 data-t="proveTitle">Ce que « prouver » veut dire ici</h2>
+        <div class="columns">
+          <div data-t="proveText">
+            <p>C'est une preuve par l'essai, pas une démonstration mathématique. {tested} salariés fictifs sont passés dans les deux programmes : {boundaries} aux limites (zéro, maximum, un centime de part et d'autre du plafond et des tranches), {random} tirés au hasard avec un tirage qu'on peut refaire. Onze montants comparés par salarié. {wrong} écart.</p>
+            <p>Pour savoir si le banc d'essai voit clair, j'ai planté {planted} erreurs dans la traduction. Il en trouve {detected}. Les {survivors} autres écrivent « supérieur ou égal » à la place de « supérieur », là où les deux formules donnent le même montant : elles ne changent aucun bulletin.</p>
+            <p>Le COBOL sert de référence parce que c'est lui qui a payé les gens, pas parce qu'il compte mieux. Quand il se trompe, la traduction se trompe pareil et le signale ; corriger est une autre décision.</p>
+            <h3>Ce qui n'est pas couvert</h3>
+            <p>Un fichier abîmé (des lettres à la place des chiffres), un nombre de parts inférieur à 1, et les autres sujets d'une vraie reprise : dates, fichiers indexés, enchaînement des programmes. Le compilateur est GnuCOBOL 3.2 ; un grand système IBM peut différer sur des détails. Le programme lui-même a été écrit pour ce projet, dans le style des années 1970.</p>
+          </div>
+          <figure class="report">
+            <table>
+              <caption data-t="coverCaption">Passages dans chaque branche du programme COBOL</caption>
+              <tbody id="coverage"></tbody>
+            </table>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="paper">
+      <p data-t="footerWho">Projet personnel de Thanh Long TANG, réalisé avec l'aide d'une IA en décembre 2026. Calculés en direct dans votre navigateur : les 10 000 bulletins, les pièges rejoués et vos propres essais. Enregistrés le {date} : la campagne de {tested} salariés, les erreurs plantées et le comptage des branches.</p>
+      <p data-t="footerLicence">Le module COBOL ({zipped} ko compressé) contient la bibliothèque d'exécution de <a href="https://gnucobol.sourceforge.io/">GnuCOBOL 3.2</a> et <a href="https://gmplib.org/">GMP 6.3.0</a>, sous licence LGPL, et <a href="https://github.com/WebAssembly/wasi-libc">wasi-libc</a> ; il est produit par <a href="https://www.npmjs.com/package/@live-codes/cobol-wasm">@live-codes/cobol-wasm</a>, dont la <a href="https://github.com/seo-rii/wasm-llvm">recette est publique</a>. <a href="./licences.txt">Licences complètes</a>. Polices Hepta Slab, Zilla Slab et Courier Prime, licence OFL.</p>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
