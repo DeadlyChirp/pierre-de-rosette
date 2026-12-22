@@ -66,6 +66,18 @@ test('a trap can be replayed and shows the smallest salary', async ({ page }) =>
   await expect(page.locator('#verdict')).toContainText('0,13');
 });
 
+test('replaying a trap gives the number of tries written next to it, and the table stays in the margins', async ({ page }) => {
+  await page.goto('/');
+  const trap = page.locator('#traps li').nth(3);
+  const written = digits((await trap.locator('.found').textContent())!.replace('e essai', ''));
+  await trap.locator('button').click();
+  const verdict = page.locator('#verdict');
+  await expect(verdict).toHaveAttribute('data-kind', 'differs');
+  expect(digits(await verdict.locator('.headline').textContent())).toBe(written);
+  const [table, column] = [await verdict.locator('table').boundingBox(), await verdict.boundingBox()];
+  expect(table!.width).toBeLessThanOrEqual(column!.width + 0.5);
+});
+
 test('the original translation has no disagreement', async ({ page }) => {
   await page.goto('/');
   await page.locator('#try').click();

@@ -65,6 +65,8 @@ The 3 survivors change no result, for the reason given in each line.
 **The module**: GnuCOBOL 3.2 (cobc), via @live-codes/cobol-wasm 0.1.0, 393,328 bytes, 148,689 compressed.
 <!-- /numbers -->
 
+The page tries 1,000 plain salaries before the boundaries, because a plain salary makes a clearer example. The number of tries next to each trap follows that order (`foundOnPage` in the same file), so it is not the one in this table.
+
 ## The three versions
 
 - `src/naive/paie-express.ts`, the quick rewrite: plain numbers, every amount rounded to the cent. Its main mistake is a rule nobody mentions: without the word `ROUNDED`, COBOL cuts after the cent.
@@ -103,14 +105,14 @@ pnpm build && pnpm e2e
 
 `results/build/` and `web/public/paie.wasm` are committed, so the page and the tests also work without compiling. The build is reproducible: CI compiles again and checks that the bytes are the same.
 
-It deploys as static files (`wrangler.jsonc`, no server code). `web/public/_headers` holds the content policy; WebAssembly needs `'wasm-unsafe-eval'`, nothing else is relaxed.
+It deploys as static files (`wrangler.jsonc`, no server code). `web/public/_headers` holds the content policy; it is relaxed in two places, `'wasm-unsafe-eval'` for the COBOL module and `blob:` workers for the visitor's code.
 
 ## Decisions
 
 | Decision | Gain | Cost |
 |---|---|---|
 | COBOL is the reference, even when it looks wrong | "Same" has one meaning and can be tested | Original bugs are kept; fixing them is a separate decision, made in the open |
-| Compile once, ship only the compiled program | 149 kB to download instead of about 25 MB of toolchain | The visitor cannot edit the COBOL |
+| Compile once, ship only the compiled program | A 149 kB download; the toolchain is about 30 MB of files, uncompressed | The visitor cannot edit the COBOL |
 | Exact decimals with the PICTURE written at each assignment | The translation can be read next to the original | Slower than plain numbers, and more verbose |
 | Compare intermediate fields, not only the net pay | Finds mistakes that cancel out, and names the first field that differs | A harmless reordering counts as a difference |
 | Boundaries and random draws together | Every end of every field and every branch is certain to be tried; the floating-point mistake shows up four times sooner | Most planted mistakes are found sooner by random draws alone (table above), and the boundaries are chosen by hand from the source |

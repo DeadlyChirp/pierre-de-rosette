@@ -1,9 +1,9 @@
 /**
  * Plants each mistake of src/harness/mutants.ts in the proved translation and asks the harness to
- * find it. Writes results/mutations.json: how many employees it took, and the smallest
- * employee whose printed payslip changes (salaries alone are tried first, they read better).
+ * find it. Writes results/mutations.json: how many employees it took, then, trying in the order of
+ * the page, how many it took to change a printed line and the smallest employee who shows it.
  */
-import { boundaries, grid, randomEmployees } from '../src/harness/generate.ts';
+import { boundaries, randomEmployees, trials } from '../src/harness/generate.ts';
 import { MUTANTS, mutate } from '../src/harness/mutants.ts';
 import { PRINTED } from '../src/harness/record.ts';
 import { decimalRunner } from '../src/harness/runner.ts';
@@ -23,13 +23,14 @@ for (const mutant of MUTANTS) {
   const runner = decimalRunner(programFrom(mutate(body, mutant)));
   const found = (await search(employees, cobol, runner, { stopAtFirst: true })).first;
   const byChance = (await search(random, cobol, runner, { stopAtFirst: true })).first;
-  const onPayslip = found && (await search([...grid(1), ...employees], cobol, runner, { stopAtFirst: true, fields: PRINTED })).first;
+  const onPayslip = found && (await search(trials(SEED, RANDOM), cobol, runner, { stopAtFirst: true, fields: PRINTED })).first;
   mutants.push({
     id: mutant.id,
     what: mutant.what,
     detected: found !== undefined,
     foundAfter: found?.rank ?? null,
     foundAfterRandomOnly: byChance?.rank ?? null,
+    foundOnPage: onPayslip?.rank ?? null,
     smallest: onPayslip ? await smallest(onPayslip.employee, cobol, runner, PRINTED) : null,
   });
   console.log(mutant.id, found?.rank ?? 'survived', byChance?.rank ?? '-');

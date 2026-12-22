@@ -33,7 +33,7 @@ export const english: Record<string, string> = {
   proveTitle: 'What “prove” means here',
   proveText: `<p>This is proof by testing, not a mathematical demonstration. {tested} fictional employees went through both programs: {boundaries} at the limits (zero, maximum, one cent either side of the ceiling and of the brackets), {random} drawn at random with a draw anyone can repeat. Eleven values compared per employee. {wrong} differences.</p>
 <p>To know whether the test bench sees clearly, I planted {planted} mistakes in the translation. It finds {detected}. The other {survivors} write “greater or equal” instead of “greater” where both formulas give the same amount: they change no payslip.</p>
-<p>COBOL is the reference because it is what paid people, not because it counts better. Where it is wrong, the translation is wrong in the same way and says so; fixing it is a separate decision.</p>
+<p>COBOL is the reference because it is what paid people, not because it counts better. Where it is wrong, the translation is wrong in the same way; fixing it is another decision, to be taken separately.</p>
 <h3>What is not covered</h3>
 <p>A damaged file (letters where digits should be), a tax share below 1, and the other subjects of a real migration: dates, indexed files, chains of programs. The compiler is GnuCOBOL 3.2; a large IBM system may differ on details. The program itself was written for this project, in the style of the 1970s.</p>`,
   coverCaption: 'Times each branch of the COBOL program was run',

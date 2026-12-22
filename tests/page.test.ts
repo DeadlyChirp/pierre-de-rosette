@@ -1,12 +1,20 @@
 import { readFile } from 'node:fs/promises';
 import { describe, expect, test } from 'vitest';
 import mutations from '../results/mutations.json';
-import { MUTANTS } from '../src/harness/mutants.ts';
+import { trials } from '../src/harness/generate.ts';
+import { MUTANTS, mutate } from '../src/harness/mutants.ts';
+import { PRINTED } from '../src/harness/record.ts';
+import { decimalRunner } from '../src/harness/runner.ts';
+import { search } from '../src/harness/search.ts';
+import { bodyOf, programFrom } from '../src/harness/source.ts';
+import { loadCobol } from '../scripts/lib.ts';
 import { english } from '../web/english.ts';
 import { amount, typography } from '../web/format.ts';
 import { fill } from '../web/numbers.ts';
 import { cobolLines, RULES, translationLines } from '../web/stone-rules.ts';
-import { TRAPS } from '../web/trap-list.ts';
+import { TRAPS, type MutationReport } from '../web/trap-list.ts';
+
+const TRAP_REPORTS = new Map((mutations.mutants as MutationReport[]).map((m) => [m.id, m]));
 
 const read = async (path: string) => String(await readFile(new URL(path, import.meta.url)));
 const cobol = await read('../cobol/PAIE.cbl');
@@ -32,6 +40,11 @@ describe('the traps', () => {
     expect(MUTANTS.some((m) => m.id === id)).toBe(true);
     const example = mutations.mutants.find((m) => m.id === id)!.smallest!;
     expect(example.reference[trap.line]).not.toBe(example.candidate[trap.line]);
+  });
+  test.each(TRAPS.map((trap) => trap.mutant))('%s: the number of tries shown is the one a replay gives, whatever the draw', async (id) => {
+    const candidate = decimalRunner(programFrom(mutate(bodyOf(translation), MUTANTS.find((m) => m.id === id)!)));
+    const found = await search(trials(1, 0), await loadCobol(), candidate, { stopAtFirst: true, fields: PRINTED });
+    expect(found.first?.rank).toBe(TRAP_REPORTS.get(id)!.foundOnPage);
   });
   test('the two JavaScript facts quoted on the page are true', () => {
     expect(16.06 * 100).toBe(1605.9999999999998);

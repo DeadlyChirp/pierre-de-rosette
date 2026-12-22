@@ -35,6 +35,14 @@ export function boundaries(): Employee[] {
   return all;
 }
 
+/**
+ * What the page tries, in this order. Plain salaries come first: when they are enough to show a
+ * problem, the example reads better.
+ */
+export function trials(seed: number, count: number): Employee[] {
+  return [...grid(1, 1000), ...boundaries(), ...randomEmployees(seed, count)];
+}
+
 /** Random employees. Half of the draws favour small numbers, where cents matter most. */
 export function randomEmployees(seed: number, count: number): Employee[] {
   const next = random(seed);

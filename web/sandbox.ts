@@ -3,7 +3,9 @@ import type { Runner } from '../src/harness/runner.ts';
 import libraryUrl from './sandbox-lib.ts?worker&url';
 import type { SandboxReply } from './sandbox-lib.ts';
 
-const TIME_LIMIT = 4000;
+/** Loading waits for the network; an answer only waits for the visitor's code. */
+const LOADING_LIMIT = 15_000;
+const TIME_LIMIT = 4_000;
 
 export class CodeError extends Error {
   readonly reason: 'syntax' | 'runtime' | 'timeout';
@@ -26,12 +28,12 @@ export function sandbox(body: string): { run: Runner; close: () => void } {
   const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
   const worker = new Worker(url, { type: 'module' });
 
-  const answer = () =>
+  const answer = (limit: number) =>
     new Promise<SandboxReply>((resolve, reject) => {
       const timer = setTimeout(() => {
         worker.terminate();
-        reject(new CodeError('timeout', String(TIME_LIMIT / 1000)));
-      }, TIME_LIMIT);
+        reject(new CodeError('timeout', String(limit / 1000)));
+      }, limit);
       worker.onmessage = ({ data }: MessageEvent<SandboxReply>) => {
         clearTimeout(timer);
         resolve(data);
@@ -42,12 +44,12 @@ export function sandbox(body: string): { run: Runner; close: () => void } {
         reject(new CodeError('syntax', event.lineno > 1 ? `${event.message} (${event.lineno - 1})` : event.message || 'SyntaxError'));
       };
     });
-  const ready = answer();
+  const ready = answer(LOADING_LIMIT);
   ready.catch(() => {});
 
   const run: Runner = async (employees): Promise<Payslip[]> => {
     await ready;
-    const reply = answer();
+    const reply = answer(TIME_LIMIT);
     worker.postMessage(employees);
     const data = await reply;
     if ('error' in data) throw new CodeError('runtime', data.error, data.employee);

@@ -18,7 +18,7 @@ export function startTraps(replay: (mutant: string) => void): void {
     const pick = lang === 'fr' ? 0 : 1;
     list.replaceChildren(
       ...TRAPS.map((trap) => {
-        const { smallest, foundAfter } = reports.get(trap.mutant)!;
+        const { smallest, foundOnPage } = reports.get(trap.mutant)!;
         const { employee, reference, candidate } = smallest!;
         const money = (cents: number) => euros(cents, lang);
         const [title, text] = lang === 'fr' ? trap.fr : trap.en;
@@ -45,7 +45,7 @@ export function startTraps(replay: (mutant: string) => void): void {
         again.type = 'button';
         again.setAttribute('aria-label', t(`Rejouer le piège : ${title}`, `Replay the trap: ${title}`));
         again.addEventListener('click', () => replay(trap.mutant));
-        const found = element('p', 'found', t(`Trouvé au ${integer(foundAfter!, lang)}e essai.`, `Found on try ${integer(foundAfter!, lang)}.`));
+        const found = element('p', 'found', t(`Trouvé au ${integer(foundOnPage!, lang)}e essai.`, `Found on try ${integer(foundOnPage!, lang)}.`));
         const foot = element('div', 'foot');
         foot.append(found, again);
         item.append(words, proof, foot);

@@ -66,6 +66,7 @@ export const TRAPS: Trap[] = [
 
 export interface MutationReport {
   id: string;
-  foundAfter: number | null;
+  /** Tries needed in the order of the page, comparing the printed lines. */
+  foundOnPage: number | null;
   smallest: { employee: Employee; reference: Payslip; candidate: Payslip } | null;
 }

@@ -1,5 +1,5 @@
 import translationSource from '../src/translated/paie.ts?raw';
-import { boundaries, grid, randomEmployees } from '../src/harness/generate.ts';
+import { trials } from '../src/harness/generate.ts';
 import { MUTANTS, mutate } from '../src/harness/mutants.ts';
 import { PRINTED, type FieldName, type Payslip } from '../src/harness/record.ts';
 import { search, smallest, type Smallest } from '../src/harness/search.ts';
@@ -48,8 +48,7 @@ export function startBreaker(): { load: (mutant: string) => void } {
     say({ kind: 'busy' });
     const box = sandbox(editor.value);
     try {
-      // Plain salaries first: when they are enough to show the problem, the example reads better.
-      const employees = [...grid(1, 1000), ...boundaries(), ...randomEmployees(Date.now(), TRIES)];
+      const employees = trials(Date.now(), TRIES);
       const onPayslip = await search(employees, cobol, box.run, { stopAtFirst: true, fields: PRINTED });
       if (onPayslip.first) {
         say({ kind: 'differs', rank: onPayslip.first.rank, example: await smallest(onPayslip.first.employee, cobol, box.run, PRINTED) });

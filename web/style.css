@@ -157,6 +157,13 @@ footer { padding-block: 48px 56px; font-size: 1rem; color: var(--soft); }
 footer p { max-width: 62em; }
 footer p + p { margin-top: 12px; }
 
+@media (min-width: 1021px) and (max-width: 1279px) {
+  .wide { display: none; }
+  .tight { display: inline; }
+  .slip th { padding-left: 8px; font-size: 0.94rem; white-space: nowrap; }
+  .slip td { padding-right: 8px; font-size: 1rem; }
+  .slip .net td { font-size: 1.12rem; }
+}
 @media (max-width: 1020px) {
   .desk { grid-template-columns: minmax(0, 1fr); align-content: start; }
   .question { display: contents; }
@@ -191,7 +198,7 @@ footer p + p { margin-top: 12px; }
   .slip tr:nth-child(5) > * { padding-bottom: 5px; }
   .slip tbody { display: grid; }
   .slip tr { display: flex; justify-content: space-between; }
-  .slip .net { display: grid; border-top: 1.5px solid var(--ink); }
+  .slip .net { display: grid; justify-content: stretch; border-top: 1.5px solid var(--ink); }
   .slip .net > * { border: 0; }
   .slip .net th { padding: 5px 6px 0; }
   .slip .net td { display: block; width: 100%; font-size: 1.25rem; line-height: 1.2; padding: 0 6px 6px; text-align: right; }
@@ -209,6 +216,7 @@ footer p + p { margin-top: 12px; }
   .basalt { padding-block: 72px 76px; }
   #pieges, #casser, #prouver { padding-block: 52px 16px; }
   textarea { font-size: 16px; height: 46vh; }
-  .side th, .side td { padding-inline: 7px; }
-  .side { font-size: 0.94rem; }
+  .side th, .side td { padding-inline: 6px; }
+  .side { font-size: 0.89rem; }
+  .side td { font-size: 0.88rem; }
 }
