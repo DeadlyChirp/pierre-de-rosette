@@ -1,0 +1,31 @@
+{
+  "name": "pierre-de-rosette",
+  "version": "0.1.0",
+  "description": "Runs a COBOL program and its TypeScript translation on the same generated inputs, and finds and shrinks every difference.",
+  "license": "MIT",
+  "author": "Thanh Long TANG",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --port 8851 --strictPort",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "cobol": "node scripts/compile-cobol.ts",
+    "campaigns": "node scripts/campaign.ts && node scripts/mutate.ts && node scripts/report.ts"
+  },
+  "devDependencies": {
+    "@live-codes/clang-wasm": "0.3.0",
+    "@live-codes/cobol-wasm": "0.1.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@wasm-idle/llvm-core": "1.7.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

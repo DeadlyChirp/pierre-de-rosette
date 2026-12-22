@@ -1,0 +1,9 @@
+{
+  "script": "scripts/compile-cobol.ts",
+  "compiler": "GnuCOBOL 3.2 (cobc), via @live-codes/cobol-wasm 0.1.0",
+  "flags": "-x -fixed -fsign=EBCDIC",
+  "bytes": 393328,
+  "gzipBytes": 148689,
+  "sha256": "ebf6258b9dc265f5f48a44d57d0faecb1a3ab4f8a89a49ab50dc1ec9ccf9d988",
+  "sourceSha256": "a60d0904ed8ce369d567ff0f073a786048477ed1a4a0bb390aa38c8ef2c3dce8"
+}
