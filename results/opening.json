@@ -1,0 +1,35 @@
+{
+  "script": "scripts/campaign.ts",
+  "range": 180000,
+  "employee": {
+    "matricule": 8,
+    "base": 185007,
+    "heuresSup": 0,
+    "regul": 0,
+    "parts": 10
+  },
+  "cobol": {
+    "tauxHoraire": 121979,
+    "heuresSup": 0,
+    "brut": 185007,
+    "retraite": 13228,
+    "complement": 7150,
+    "assiette": 180844,
+    "solidarite": 16909,
+    "imposable": 147720,
+    "quotient": 1477,
+    "impot": 1947,
+    "net": 145773
+  },
+  "express": {
+    "heuresSup": 0,
+    "brut": 185007,
+    "retraite": 13228,
+    "complement": 7151,
+    "solidarite": 16909,
+    "imposable": 147719,
+    "impot": 1947,
+    "net": 145772
+  },
+  "wrongNet": 5225
+}

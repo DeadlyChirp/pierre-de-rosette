@@ -1,0 +1,614 @@
+{
+  "script": "scripts/mutate.ts",
+  "seed": 20261222,
+  "budget": 202352,
+  "planted": 15,
+  "detected": 12,
+  "survivors": [
+    "ceiling-inclusive",
+    "bracket-1-inclusive",
+    "bracket-2-inclusive"
+  ],
+  "mutants": [
+    {
+      "id": "complement-rounded",
+      "what": "complementary contribution rounded instead of cut",
+      "detected": true,
+      "foundAfter": 26,
+      "foundAfterRandomOnly": 1,
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 13,
+          "heuresSup": 0,
+          "regul": 0,
+          "parts": 10
+        },
+        "difference": {
+          "field": "complement",
+          "expected": 0,
+          "actual": 1,
+          "difference": -1
+        },
+        "reference": {
+          "tauxHoraire": 8,
+          "heuresSup": 0,
+          "brut": 13,
+          "retraite": 1,
+          "complement": 0,
+          "assiette": 12,
+          "solidarite": 1,
+          "imposable": 11,
+          "quotient": 0,
+          "impot": 0,
+          "net": 11
+        },
+        "candidate": {
+          "tauxHoraire": 8,
+          "heuresSup": 0,
+          "brut": 13,
+          "retraite": 1,
+          "complement": 1,
+          "assiette": 12,
+          "solidarite": 1,
+          "imposable": 10,
+          "quotient": 0,
+          "impot": 0,
+          "net": 10
+        }
+      }
+    },
+    {
+      "id": "retraite-cut",
+      "what": "pension contribution cut instead of rounded",
+      "detected": true,
+      "foundAfter": 16,
+      "foundAfterRandomOnly": 2,
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 7,
+          "heuresSup": 0,
+          "regul": 0,
+          "parts": 10
+        },
+        "difference": {
+          "field": "retraite",
+          "expected": 1,
+          "actual": 0,
+          "difference": 1
+        },
+        "reference": {
+          "tauxHoraire": 4,
+          "heuresSup": 0,
+          "brut": 7,
+          "retraite": 1,
+          "complement": 0,
+          "assiette": 6,
+          "solidarite": 1,
+          "imposable": 5,
+          "quotient": 0,
+          "impot": 0,
+          "net": 5
+        },
+        "candidate": {
+          "tauxHoraire": 4,
+          "heuresSup": 0,
+          "brut": 7,
+          "retraite": 0,
+          "complement": 0,
+          "assiette": 6,
+          "solidarite": 1,
+          "imposable": 6,
+          "quotient": 0,
+          "impot": 0,
+          "net": 6
+        }
+      }
+    },
+    {
+      "id": "assiette-not-stored",
+      "what": "solidarity base kept exact instead of being cut to the cent first",
+      "detected": true,
+      "foundAfter": 6,
+      "foundAfterRandomOnly": 1,
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 6,
+          "heuresSup": 0,
+          "regul": 0,
+          "parts": 10
+        },
+        "difference": {
+          "field": "solidarite",
+          "expected": 0,
+          "actual": 1,
+          "difference": -1
+        },
+        "reference": {
+          "tauxHoraire": 3,
+          "heuresSup": 0,
+          "brut": 6,
+          "retraite": 0,
+          "complement": 0,
+          "assiette": 5,
+          "solidarite": 0,
+          "imposable": 6,
+          "quotient": 0,
+          "impot": 0,
+          "net": 6
+        },
+        "candidate": {
+          "tauxHoraire": 3,
+          "heuresSup": 0,
+          "brut": 6,
+          "retraite": 0,
+          "complement": 0,
+          "assiette": 5.865,
+          "solidarite": 1,
+          "imposable": 5,
+          "quotient": 0,
+          "impot": 0,
+          "net": 5
+        }
+      }
+    },
+    {
+      "id": "taux-rounded",
+      "what": "hourly rate rounded instead of cut",
+      "detected": true,
+      "foundAfter": 176,
+      "foundAfterRandomOnly": 1,
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 1,
+          "heuresSup": 4000,
+          "regul": 0,
+          "parts": 10
+        },
+        "difference": {
+          "field": "heuresSup",
+          "expected": 0,
+          "actual": 1,
+          "difference": 1
+        },
+        "reference": {
+          "tauxHoraire": 0,
+          "heuresSup": 0,
+          "brut": 1,
+          "retraite": 0,
+          "complement": 0,
+          "assiette": 0,
+          "solidarite": 0,
+          "imposable": 1,
+          "quotient": 0,
+          "impot": 0,
+          "net": 1
+        },
+        "candidate": {
+          "tauxHoraire": 1,
+          "heuresSup": 1,
+          "brut": 2,
+          "retraite": 0,
+          "complement": 0,
+          "assiette": 1,
+          "solidarite": 0,
+          "imposable": 2,
+          "quotient": 0,
+          "impot": 0,
+          "net": 2
+        }
+      }
+    },
+    {
+      "id": "heures-cut",
+      "what": "overtime cut instead of rounded",
+      "detected": true,
+      "foundAfter": 771,
+      "foundAfterRandomOnly": 1,
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 254,
+          "heuresSup": 24,
+          "regul": 0,
+          "parts": 10
+        },
+        "difference": {
+          "field": "heuresSup",
+          "expected": 1,
+          "actual": 0,
+          "difference": -1
+        },
+        "reference": {
+          "tauxHoraire": 167,
+          "heuresSup": 1,
+          "brut": 255,
+          "retraite": 18,
+          "complement": 9,
+          "assiette": 249,
+          "solidarite": 23,
+          "imposable": 205,
+          "quotient": 2,
+          "impot": 0,
+          "net": 205
+        },
+        "candidate": {
+          "tauxHoraire": 167,
+          "heuresSup": 0,
+          "brut": 254,
+          "retraite": 18,
+          "complement": 9,
+          "assiette": 248,
+          "solidarite": 23,
+          "imposable": 204,
+          "quotient": 2,
+          "impot": 0,
+          "net": 204
+        }
+      }
+    },
+    {
+      "id": "impot-rounded",
+      "what": "tax rounded instead of cut",
+      "detected": true,
+      "foundAfter": 557,
+      "foundAfterRandomOnly": 4,
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 179783,
+          "heuresSup": 0,
+          "regul": 0,
+          "parts": 11
+        },
+        "difference": {
+          "field": "impot",
+          "expected": 60,
+          "actual": 61,
+          "difference": -1
+        },
+        "reference": {
+          "tauxHoraire": 118535,
+          "heuresSup": 0,
+          "brut": 179783,
+          "retraite": 12854,
+          "complement": 6948,
+          "assiette": 175737,
+          "solidarite": 16431,
+          "imposable": 143550,
+          "quotient": 1305,
+          "impot": 60,
+          "net": 143490
+        },
+        "candidate": {
+          "tauxHoraire": 118535,
+          "heuresSup": 0,
+          "brut": 179783,
+          "retraite": 12854,
+          "complement": 6948,
+          "assiette": 175737,
+          "solidarite": 16431,
+          "imposable": 143550,
+          "quotient": 1305,
+          "impot": 61,
+          "net": 143489
+        }
+      }
+    },
+    {
+      "id": "brut-wider",
+      "what": "gross pay stored in a wider field, so nothing overflows",
+      "detected": true,
+      "foundAfter": 1356,
+      "foundAfterRandomOnly": 12,
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 9999999,
+          "heuresSup": 0,
+          "regul": 1,
+          "parts": 10
+        },
+        "difference": {
+          "field": "brut",
+          "expected": 0,
+          "actual": 10000000,
+          "difference": 5952739
+        },
+        "reference": {
+          "tauxHoraire": 6593261,
+          "heuresSup": 0,
+          "brut": 0,
+          "retraite": 0,
+          "complement": 0,
+          "assiette": 0,
+          "solidarite": 0,
+          "imposable": 0,
+          "quotient": 0,
+          "impot": 0,
+          "net": 0
+        },
+        "candidate": {
+          "tauxHoraire": 6593261,
+          "heuresSup": 0,
+          "brut": 10000000,
+          "retraite": 24310,
+          "complement": 875296,
+          "assiette": 9775000,
+          "solidarite": 913963,
+          "imposable": 8186431,
+          "quotient": 81864,
+          "impot": 2233692,
+          "net": 5952739
+        }
+      }
+    },
+    {
+      "id": "quotient-signed",
+      "what": "tax quotient keeps its sign",
+      "detected": true,
+      "foundAfter": 31,
+      "foundAfterRandomOnly": 5,
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 0,
+          "heuresSup": 0,
+          "regul": -162939,
+          "parts": 10
+        },
+        "difference": {
+          "field": "impot",
+          "expected": 11,
+          "actual": 0,
+          "difference": 11
+        },
+        "reference": {
+          "tauxHoraire": 0,
+          "heuresSup": 0,
+          "brut": -162939,
+          "retraite": -11650,
+          "complement": -6297,
+          "assiette": -159272,
+          "solidarite": -14892,
+          "imposable": -130100,
+          "quotient": 1301,
+          "impot": 11,
+          "net": -130111
+        },
+        "candidate": {
+          "tauxHoraire": 0,
+          "heuresSup": 0,
+          "brut": -162939,
+          "retraite": -11650,
+          "complement": -6297,
+          "assiette": -159272,
+          "solidarite": -14892,
+          "imposable": -130100,
+          "quotient": -1301,
+          "impot": 0,
+          "net": -130100
+        }
+      }
+    },
+    {
+      "id": "regul-as-text",
+      "what": "adjustment read as plain text, sign character ignored",
+      "detected": true,
+      "foundAfter": 6,
+      "foundAfterRandomOnly": 1,
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 0,
+          "heuresSup": 0,
+          "regul": 1,
+          "parts": 10
+        },
+        "difference": {
+          "field": "brut",
+          "expected": 1,
+          "actual": 0,
+          "difference": -1
+        },
+        "reference": {
+          "tauxHoraire": 0,
+          "heuresSup": 0,
+          "brut": 1,
+          "retraite": 0,
+          "complement": 0,
+          "assiette": 0,
+          "solidarite": 0,
+          "imposable": 1,
+          "quotient": 0,
+          "impot": 0,
+          "net": 1
+        },
+        "candidate": {
+          "tauxHoraire": 0,
+          "heuresSup": 0,
+          "brut": 0,
+          "retraite": 0,
+          "complement": 0,
+          "assiette": 0,
+          "solidarite": 0,
+          "imposable": 0,
+          "quotient": 0,
+          "impot": 0,
+          "net": 0
+        }
+      }
+    },
+    {
+      "id": "retraite-float",
+      "what": "pension contribution computed with JavaScript numbers",
+      "detected": true,
+      "foundAfter": 1960,
+      "foundAfterRandomOnly": 8502,
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 163000,
+          "heuresSup": 0,
+          "regul": 0,
+          "parts": 10
+        },
+        "difference": {
+          "field": "retraite",
+          "expected": 11655,
+          "actual": 11654,
+          "difference": 1
+        },
+        "reference": {
+          "tauxHoraire": 107470,
+          "heuresSup": 0,
+          "brut": 163000,
+          "retraite": 11655,
+          "complement": 6299,
+          "assiette": 159332,
+          "solidarite": 14898,
+          "imposable": 130148,
+          "quotient": 1301,
+          "impot": 11,
+          "net": 130137
+        },
+        "candidate": {
+          "tauxHoraire": 107470,
+          "heuresSup": 0,
+          "brut": 163000,
+          "retraite": 11654,
+          "complement": 6299,
+          "assiette": 159332,
+          "solidarite": 14898,
+          "imposable": 130149,
+          "quotient": 1301,
+          "impot": 11,
+          "net": 130138
+        }
+      }
+    },
+    {
+      "id": "rate-typo",
+      "what": "two digits swapped in the upper contribution rate",
+      "detected": true,
+      "foundAfter": 26,
+      "foundAfterRandomOnly": 1,
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 340056,
+          "heuresSup": 0,
+          "regul": 0,
+          "parts": 10
+        },
+        "difference": {
+          "field": "complement",
+          "expected": 13145,
+          "actual": 13146,
+          "difference": -1
+        },
+        "reference": {
+          "tauxHoraire": 224207,
+          "heuresSup": 0,
+          "brut": 340056,
+          "retraite": 24310,
+          "complement": 13145,
+          "assiette": 332404,
+          "solidarite": 31080,
+          "imposable": 271521,
+          "quotient": 2715,
+          "impot": 17520,
+          "net": 254001
+        },
+        "candidate": {
+          "tauxHoraire": 224207,
+          "heuresSup": 0,
+          "brut": 340056,
+          "retraite": 24310,
+          "complement": 13146,
+          "assiette": 332404,
+          "solidarite": 31080,
+          "imposable": 271520,
+          "quotient": 2715,
+          "impot": 17520,
+          "net": 254000
+        }
+      }
+    },
+    {
+      "id": "upper-share-lost",
+      "what": "contribution on the part above the ceiling forgotten",
+      "detected": true,
+      "foundAfter": 26,
+      "foundAfterRandomOnly": 1,
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 340012,
+          "heuresSup": 0,
+          "regul": 0,
+          "parts": 10
+        },
+        "difference": {
+          "field": "complement",
+          "expected": 13142,
+          "actual": 13141,
+          "difference": 1
+        },
+        "reference": {
+          "tauxHoraire": 224178,
+          "heuresSup": 0,
+          "brut": 340012,
+          "retraite": 24310,
+          "complement": 13142,
+          "assiette": 332361,
+          "solidarite": 31076,
+          "imposable": 271484,
+          "quotient": 2714,
+          "impot": 17492,
+          "net": 253992
+        },
+        "candidate": {
+          "tauxHoraire": 224178,
+          "heuresSup": 0,
+          "brut": 340012,
+          "retraite": 24310,
+          "complement": 13141,
+          "assiette": 332361,
+          "solidarite": 31076,
+          "imposable": 271485,
+          "quotient": 2714,
+          "impot": 17492,
+          "net": 253993
+        }
+      }
+    },
+    {
+      "id": "ceiling-inclusive",
+      "what": ">= instead of > at the ceiling (same result: the part above is zero)",
+      "detected": false,
+      "foundAfter": null,
+      "foundAfterRandomOnly": null,
+      "smallest": null
+    },
+    {
+      "id": "bracket-1-inclusive",
+      "what": ">= instead of > at the first bracket (same result: the tax is zero)",
+      "detected": false,
+      "foundAfter": null,
+      "foundAfterRandomOnly": null,
+      "smallest": null
+    },
+    {
+      "id": "bracket-2-inclusive",
+      "what": ">= instead of > at the second bracket (same result: both formulas give 143.00)",
+      "detected": false,
+      "foundAfter": null,
+      "foundAfterRandomOnly": null,
+      "smallest": null
+    }
+  ]
+}

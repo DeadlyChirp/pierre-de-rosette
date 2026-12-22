@@ -3,8 +3,8 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { boundaries, grid, randomEmployees } from '../src/harness/generate.ts';
 import { compare } from '../src/harness/compare.ts';
 import { cobolRunner, translated, type Runner } from '../src/harness/runner.ts';
-import { decode, encode, fromDecimals, type Employee } from '../src/harness/record.ts';
-import { search } from '../src/harness/search.ts';
+import { decode, encode, fromDecimals, PRINTED, type Employee } from '../src/harness/record.ts';
+import { search, smallest } from '../src/harness/search.ts';
 import { shrink } from '../src/harness/shrink.ts';
 import { paie } from '../src/translated/paie.ts';
 import { runWasi } from '../src/wasi/run.ts';
@@ -82,5 +82,21 @@ describe('comparison and shrinking', () => {
     const small = await shrink({ matricule: 9, base: 7 * 1000 + 3, heuresSup: 10, regul: -500, parts: 20 }, async (list) => list.map(fails));
     expect(fails(small)).toBe(true);
     expect(small).toEqual({ matricule: 1, base: 3, heuresSup: 0, regul: -1, parts: 10 });
+  });
+  test('prefers a salary alone to a salary made of an adjustment', async () => {
+    const fails = (e: Employee) => e.base + e.regul >= 5000;
+    const small = await shrink({ matricule: 1, base: 0, heuresSup: 0, regul: 7000, parts: 10 }, async (list) => list.map(fails));
+    expect(small).toEqual({ matricule: 1, base: 5000, heuresSup: 0, regul: 0, parts: 10 });
+  });
+  test('an overflow shrinks to one cent too many', async () => {
+    const wide: Runner = async (list) => (await translated(list)).map((s, i) => ({ ...s, brut: s.brut! + (list[i]!.base + s.heuresSup! + list[i]!.regul >= 10_000_000 ? 1 : 0) }));
+    const { employee } = await smallest({ matricule: 1, base: 996094, heuresSup: 98259, regul: 937456, parts: 10 }, cobol, wide);
+    expect(employee).toEqual({ matricule: 1, base: 9999999, heuresSup: 0, regul: 1, parts: 10 });
+  });
+  test('can look only at what is printed on the payslip', () => {
+    const slip = fromDecimals(paie(encode(someone)));
+    const other = { ...slip, assiette: slip.assiette + 1 };
+    expect(compare(slip, other)?.field).toBe('assiette');
+    expect(compare(slip, other, PRINTED)).toBeUndefined();
   });
 });

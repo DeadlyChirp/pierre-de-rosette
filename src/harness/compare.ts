@@ -9,9 +9,9 @@ export interface Difference {
   difference: number;
 }
 
-/** Compares the fields both sides computed. No difference is `undefined`. */
-export function compare(reference: Payslip, candidate: Payslip): Difference | undefined {
-  for (const field of FIELD_NAMES) {
+/** Compares the given fields, when both sides computed them. No difference is `undefined`. */
+export function compare(reference: Payslip, candidate: Payslip, fields: readonly FieldName[] = FIELD_NAMES): Difference | undefined {
+  for (const field of fields) {
     const expected = reference[field];
     const actual = candidate[field];
     if (expected === undefined || actual === undefined || expected === actual) continue;

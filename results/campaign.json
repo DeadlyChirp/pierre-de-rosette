@@ -1,0 +1,231 @@
+{
+  "script": "scripts/campaign.ts",
+  "date": "2026-12-22",
+  "seed": 20261222,
+  "boundaries": 2352,
+  "random": 200000,
+  "ranges": [
+    {
+      "from": 150000,
+      "to": 159999,
+      "express": 5241,
+      "soignee": 3,
+      "traduction": 0
+    },
+    {
+      "from": 180000,
+      "to": 189999,
+      "express": 5225,
+      "soignee": 879,
+      "traduction": 0
+    },
+    {
+      "from": 210000,
+      "to": 219999,
+      "express": 5247,
+      "soignee": 3,
+      "traduction": 0
+    },
+    {
+      "from": 240000,
+      "to": 249999,
+      "express": 5220,
+      "soignee": 1505,
+      "traduction": 0
+    },
+    {
+      "from": 270000,
+      "to": 279999,
+      "express": 5236,
+      "soignee": 2,
+      "traduction": 0
+    },
+    {
+      "from": 300000,
+      "to": 309999,
+      "express": 5219,
+      "soignee": 504,
+      "traduction": 0
+    },
+    {
+      "from": 330000,
+      "to": 339999,
+      "express": 5240,
+      "soignee": 1002,
+      "traduction": 0
+    },
+    {
+      "from": 360000,
+      "to": 369999,
+      "express": 5240,
+      "soignee": 1,
+      "traduction": 0
+    },
+    {
+      "from": 400000,
+      "to": 409999,
+      "express": 5211,
+      "soignee": 1101,
+      "traduction": 0
+    },
+    {
+      "from": 500000,
+      "to": 509999,
+      "express": 5248,
+      "soignee": 1711,
+      "traduction": 0
+    }
+  ],
+  "campaign": {
+    "express": {
+      "tested": 202352,
+      "wrong": 144601,
+      "wrongNet": 138462,
+      "firstField": {
+        "complement": 68789,
+        "heuresSup": 56367,
+        "impot": 13031,
+        "solidarite": 3532,
+        "brut": 2872,
+        "retraite": 10
+      },
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 6,
+          "heuresSup": 0,
+          "regul": 0,
+          "parts": 10
+        },
+        "difference": {
+          "field": "solidarite",
+          "expected": 0,
+          "actual": 1,
+          "difference": -1
+        },
+        "reference": {
+          "tauxHoraire": 3,
+          "heuresSup": 0,
+          "brut": 6,
+          "retraite": 0,
+          "complement": 0,
+          "assiette": 5,
+          "solidarite": 0,
+          "imposable": 6,
+          "quotient": 0,
+          "impot": 0,
+          "net": 6
+        },
+        "candidate": {
+          "heuresSup": 0,
+          "brut": 6,
+          "retraite": 0,
+          "complement": 0,
+          "solidarite": 1,
+          "imposable": 5,
+          "impot": 0,
+          "net": 5
+        }
+      }
+    },
+    "soignee": {
+      "tested": 202352,
+      "wrong": 34872,
+      "wrongNet": 34862,
+      "firstField": {
+        "impot": 7200,
+        "complement": 50,
+        "heuresSup": 21592,
+        "brut": 6005,
+        "retraite": 14,
+        "solidarite": 11
+      },
+      "smallest": {
+        "employee": {
+          "matricule": 1,
+          "base": 0,
+          "heuresSup": 0,
+          "regul": -125000,
+          "parts": 10
+        },
+        "difference": {
+          "field": "retraite",
+          "expected": -8938,
+          "actual": -8937,
+          "difference": -1
+        },
+        "reference": {
+          "tauxHoraire": 0,
+          "heuresSup": 0,
+          "brut": -125000,
+          "retraite": -8938,
+          "complement": -4831,
+          "assiette": -122187,
+          "solidarite": -11424,
+          "imposable": -99807,
+          "quotient": 998,
+          "impot": 0,
+          "net": -99807
+        },
+        "candidate": {
+          "heuresSup": 0,
+          "brut": -125000,
+          "retraite": -8937,
+          "complement": -4831,
+          "solidarite": -11424,
+          "imposable": -99808,
+          "impot": 0,
+          "net": -99808
+        }
+      }
+    },
+    "traduction": {
+      "tested": 202352,
+      "wrong": 0,
+      "wrongNet": 0,
+      "firstField": {}
+    }
+  },
+  "coverage": [
+    {
+      "branch": "200-BRUT",
+      "passes": 202352
+    },
+    {
+      "branch": "300-COTISATIONS",
+      "passes": 202352
+    },
+    {
+      "branch": "300 au-dessus du plafond",
+      "passes": 128240
+    },
+    {
+      "branch": "300 sous le plafond",
+      "passes": 74112
+    },
+    {
+      "branch": "400-IMPOT",
+      "passes": 202352
+    },
+    {
+      "branch": "400 sans impôt",
+      "passes": 86424
+    },
+    {
+      "branch": "400 tranche 1",
+      "passes": 16901
+    },
+    {
+      "branch": "400 tranche 2",
+      "passes": 99027
+    },
+    {
+      "branch": "500-NET",
+      "passes": 202352
+    },
+    {
+      "branch": "800-ECRIRE",
+      "passes": 202352
+    }
+  ]
+}
