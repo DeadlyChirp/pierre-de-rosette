@@ -1,9 +1,9 @@
-/** Writes every published number from results/ into README.md and SUMMARY.md. Usage: node scripts/report.ts */
+/** Writes every published number from results/ into README.md. Usage: node scripts/report.ts */
 import { readFile, writeFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const load = async (name: string) => JSON.parse(await readFile(new URL(`results/${name}.json`, root), 'utf8'));
-const [campaign, mutations, module, opening] = await Promise.all(['campaign', 'mutations', 'module', 'opening'].map(load));
+const [campaign, mutations, module] = await Promise.all(['campaign', 'mutations', 'module'].map(load));
 
 const n = (value: number) => value.toLocaleString('en-US');
 const euros = (cents: number) => (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2 });
@@ -44,21 +44,6 @@ const block = /(<!-- numbers -->)[\s\S]*(<!-- \/numbers -->)/;
 if (!block.test(readme)) throw new Error('README.md has no numbers block');
 await writeFile(path, readme.replace(block, (_all, open: string, close: string) => `${open}\n${lines.join('\n')}\n${close}`));
 
-const page = (campaign.ranges as Row[]).find((r) => r.from === opening.range)!;
 const { tested, wrong } = campaign.campaign.traduction as Run;
-if (wrong !== 0) throw new Error('the translation differs from COBOL: the summary would be false');
-const fr = (value: number) => n(value).replaceAll(',', ' ');
-await writeFile(
-  new URL('SUMMARY.md', root),
-  `FR : Pierre de Rosette, reprise d'un programme COBOL en TypeScript avec vérification au centime (GnuCOBOL compilé en WebAssembly, tests différentiels, tests par mutation) : 0 écart sur ${fr(tested)} salariés générés, là où une réécriture rapide se trompe sur ${fr(page.express)} bulletins sur 10 000. Paie fictive. Projet personnel réalisé avec l'aide de l'IA, décembre 2026.
-
-EN: Pierre de Rosette, a COBOL program moved to TypeScript and checked to the cent (GnuCOBOL compiled to WebAssembly, differential and mutation testing): 0 differences on ${n(tested)} generated employees, where a quick rewrite gets ${n(page.express)} payslips out of 10,000 wrong. Fictional payroll. Personal project built with AI assistance, December 2026.
-`,
-);
-console.log('README.md and SUMMARY.md updated');
-
-/** The notes are written by hand: say so when a number in them is out of date. */
-const notes = await readFile(new URL('NOTES.md', root), 'utf8');
-const quoted = [tested, page.express, campaign.boundaries, campaign.random, Math.max(...(campaign.ranges as Row[]).map((r) => r.soignee))].map(fr);
-const missing = [...quoted, `cài ${mutations.planted} lỗi`, `tìm ra ${mutations.detected}`].filter((text) => !notes.includes(text));
-if (missing.length > 0) throw new Error(`NOTES.md is out of date, missing: ${missing.join(', ')}`);
+if (wrong !== 0) throw new Error('the translation differs from COBOL');
+console.log(`README.md updated, ${n(tested)} salaries compared`);

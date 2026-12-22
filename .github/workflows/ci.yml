@@ -20,7 +20,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - name: Campaigns with the recorded seed must give the recorded results
-        run: pnpm campaigns && git diff --exit-code -I '"date"' results README.md SUMMARY.md
+        run: pnpm campaigns && git diff --exit-code -I '"date"' results README.md
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
