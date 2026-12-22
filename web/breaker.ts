@@ -7,6 +7,7 @@ import { bodyOf } from '../src/harness/source.ts';
 import { cobol } from './engine.ts';
 import { euros, integer } from './format.ts';
 import { lang, onLanguage, t } from './i18n.ts';
+import { numbers } from './numbers.ts';
 import { CodeError, sandbox } from './sandbox.ts';
 import { LINE_NAMES } from './trap-list.ts';
 
@@ -91,6 +92,7 @@ export function startBreaker(): { load: (mutant: string) => void } {
               ? t("Votre version paie comme le COBOL, sur tout ce qui a été essayé. Soit votre changement ne change rien, soit il se cache mieux que ça.", 'Your version pays like COBOL on everything that was tried. Either your change changes nothing, or it hides better than that.')
               : t("C'est la traduction d'origine. Changez une ligne et relancez.", 'This is the original translation. Change a line and run it again.'),
           ),
+          paragraph(t(`C'est un essai rapide. La campagne enregistrée, décrite plus bas, en compare ${numbers(lang).tested}.`, `This is a quick run. The recorded campaign, described below, compares ${numbers(lang).tested}.`)),
         );
         break;
       }

@@ -41,15 +41,27 @@ test('paying everyone gives the recorded number of wrong payslips, and the print
   }
 });
 
-test('the proved translation empties the field, the careful one does not', async ({ page }) => {
+test('the button goes on to the careful rewrite, which still fails, then to the proved translation, which does not', async ({ page }) => {
   await payEveryone(page);
-  await page.locator('[data-version="soignee"]').click();
-  await expect(page.locator('#go')).toBeEnabled();
+  await page.locator('#go').click();
+  await expect(page.locator('#go')).toHaveText('Traduire avec preuve');
   expect(digits(await page.locator('#count').textContent())).toBe(recorded.soignee);
   await page.locator('#go').click();
   await expect(state(page)).toHaveAttribute('data-state', 'clean');
   await expect(page.locator('#count')).toHaveText('0');
   await expect(page.locator('[data-cell="ts-net"]')).not.toHaveClass(/off/);
+  await page.locator('#go').click();
+  await expect(page.locator('#pierre')).toBeInViewport();
+});
+
+test('a chosen rule stays readable under the pointer', async ({ page }) => {
+  await page.goto('/');
+  const rule = page.locator('#rules li').nth(3);
+  await rule.locator('button').click();
+  await rule.hover();
+  const [paper, ink] = await rule.evaluate((li) => [getComputedStyle(li).backgroundColor, getComputedStyle(li.querySelector('button')!).color]);
+  expect(paper).toBe('rgb(233, 239, 228)');
+  expect(ink).not.toBe(paper);
 });
 
 test('arrow keys on the field show another salary', async ({ page }) => {

@@ -23,6 +23,8 @@ interface Run {
   ms: number;
 }
 const runs: Partial<Record<Version, Run>> = {};
+/** What the button does next: obvious rewrite, careful rewrite, proved translation, then nothing more to run. */
+const nextVersion = (): Version | undefined => (runs.traduction ? undefined : (['express', 'soignee', 'traduction'] as const).find((name) => !runs[name]));
 let version: Version = 'express';
 let selected = FIRST;
 let busy = false;
@@ -77,14 +79,14 @@ function sentence(): string {
   if (!run) return t(`Les deux programmes vont calculer 10 000 salaires, de ${known.from} à ${known.to}, ici, dans votre navigateur.`, `Both programs will work out 10,000 salaries, from ${known.from} to ${known.to}, right here in your browser.`);
   if (version === 'express') {
     return t(
-      `Presque toujours un centime. Et la rayure n'est pas un hasard : sans le mot ROUNDED (« arrondi »), COBOL coupe après le centime ; la réécriture, elle, arrondit. On recommence, règle par règle ?`,
-      `Nearly always one cent. And the stripes are no accident: without the word ROUNDED, COBOL cuts after the cent; the rewrite rounds. Shall we start again, rule by rule?`,
+      `Presque toujours un centime. Et la rayure n'est pas un hasard : sans le mot ROUNDED (« arrondi »), COBOL coupe après le centime ; la réécriture, elle, arrondit. On recommence, en respectant chaque règle ?`,
+      `Nearly always one cent. And the stripes are no accident: without the word ROUNDED, COBOL cuts after the cent; the rewrite rounds. Shall we start again, keeping to every rule?`,
     );
   }
   if (version === 'soignee') {
     return t(
-      `Ici toutes les règles sont respectées, mais avec des nombres ordinaires : pour JavaScript, 16,06 × 100 font 1605,9999999999998, et la coupe enlève un centime. Sur d'autres tranches de salaires, il y a de ${known.carefulMin} à ${known.carefulMax} bulletins faux.`,
-      `Every rule is respected here, but with ordinary numbers: to JavaScript, 16.06 × 100 is 1605.9999999999998, and the cut takes a cent away. On other salary ranges, between ${known.carefulMin} and ${known.carefulMax} payslips are wrong.`,
+      `Toutes les règles sont respectées, et il reste des bulletins faux. La faute aux nombres ordinaires : pour JavaScript, 16,06 × 100 font 1605,9999999999998, et la coupe enlève un centime. Sur d'autres tranches de salaires, il y a de ${known.carefulMin} à ${known.carefulMax} bulletins faux.`,
+      `Every rule is respected, and some payslips are still wrong. Ordinary numbers are to blame: to JavaScript, 16.06 × 100 is 1605.9999999999998, and the cut takes a cent away. On other salary ranges, between ${known.carefulMin} and ${known.carefulMax} payslips are wrong.`,
     );
   }
   return t(
@@ -98,13 +100,13 @@ function render(): void {
   get('#say').textContent = sentence();
   const go = get<HTMLButtonElement>('#go');
   go.disabled = busy || engine === 'unavailable';
-  go.textContent = busy
-    ? t('Calcul en cours…', 'Working…')
-    : runs.traduction
-      ? t('Voir les règles, une par une', 'See the rules, one by one')
-      : runs.express
-        ? t('Traduire avec preuve', 'Translate with proof')
-        : t('Payer tout le monde', 'Pay everyone');
+  const labels = {
+    express: t('Payer tout le monde', 'Pay everyone'),
+    soignee: t('Réécrire avec soin', 'Rewrite with care'),
+    traduction: t('Traduire avec preuve', 'Translate with proof'),
+    done: t('Voir les règles, une par une', 'See the rules, one by one'),
+  };
+  go.textContent = busy ? t('Calcul en cours…', 'Working…') : labels[nextVersion() ?? 'done'];
   if (!busy) get('#count').textContent = run ? integer(run.wrong, lang) : '?';
   get('.everyone').dataset.state = busy ? 'busy' : !run ? 'idle' : run.wrong ? 'wrong' : 'clean';
 
@@ -146,7 +148,7 @@ function renderEngine(run: Run | undefined): void {
   const line = {
     loading: t(`Le programme COBOL se charge : ${integer(Math.round(loaded / 1000), lang)} ko sur ${size}.`, `The COBOL program is loading: ${integer(Math.round(loaded / 1000), lang)} of ${size} kB.`),
     ready: run
-      ? t(`Les 20 000 bulletins ont été calculés dans votre navigateur en ${integer(Math.round(run.ms), lang)} ms.`, `The 20,000 payslips were computed in your browser in ${integer(Math.round(run.ms), lang)} ms.`)
+      ? t(`Les 10 000 salaires sont passés dans les deux programmes, dans votre navigateur, en ${integer(Math.round(run.ms), lang)} ms.`, `The 10,000 salaries went through both programs, in your browser, in ${integer(Math.round(run.ms), lang)} ms.`)
       : t(`Le vrai programme COBOL (${size} ko) est chargé dans la page.`, `The real COBOL program (${size} kB) is loaded in the page.`),
     unavailable: t("Le programme COBOL n'a pas pu se charger : votre navigateur ou votre réseau l'a refusé. Rechargez la page pour réessayer.", 'The COBOL program could not be loaded: your browser or your network refused it. Reload the page to try again.'),
   }[engine];
@@ -154,11 +156,12 @@ function renderEngine(run: Run | undefined): void {
 }
 
 get('#go').addEventListener('click', () => {
-  if (runs.traduction) {
+  const next = nextVersion();
+  if (!next) {
     get('#pierre').scrollIntoView();
     return;
   }
-  void pay(runs.express ? 'traduction' : 'express');
+  void pay(next);
   const figure = get('.everyone');
   if (figure.getBoundingClientRect().top > innerHeight * 0.45) figure.scrollIntoView({ block: 'end' });
 });
