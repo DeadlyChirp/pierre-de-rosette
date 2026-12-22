@@ -29,7 +29,7 @@
                 <tbody>
                   <tr><th scope="row" data-t="brut">Salaire brut</th><td data-cell="cobol-brut">{cobol-brut}</td></tr>
                   <tr><th scope="row" data-t="retraite">Retraite</th><td data-cell="cobol-retraite">{cobol-retraite}</td></tr>
-                  <tr><th scope="row" data-t="complement">Complémentaire</th><td data-cell="cobol-complement">{cobol-complement}</td></tr>
+                  <tr><th scope="row" data-t="complement">Complém<span class="wide">entaire</span><span class="tight">.</span></th><td data-cell="cobol-complement">{cobol-complement}</td></tr>
                   <tr><th scope="row" data-t="solidarite">Solidarité</th><td data-cell="cobol-solidarite">{cobol-solidarite}</td></tr>
                   <tr><th scope="row" data-t="impot">Impôt</th><td data-cell="cobol-impot">{cobol-impot}</td></tr>
                   <tr class="net"><th scope="row" data-t="net">Net à payer</th><td data-cell="cobol-net">{cobol-net}</td></tr>
@@ -40,7 +40,7 @@
                 <tbody>
                   <tr><th scope="row" data-t="brut">Salaire brut</th><td data-cell="ts-brut">{ts-brut}</td></tr>
                   <tr><th scope="row" data-t="retraite">Retraite</th><td data-cell="ts-retraite">{ts-retraite}</td></tr>
-                  <tr><th scope="row" data-t="complement">Complémentaire</th><td data-cell="ts-complement" class="off">{ts-complement}</td></tr>
+                  <tr><th scope="row" data-t="complement">Complém<span class="wide">entaire</span><span class="tight">.</span></th><td data-cell="ts-complement" class="off">{ts-complement}</td></tr>
                   <tr><th scope="row" data-t="solidarite">Solidarité</th><td data-cell="ts-solidarite">{ts-solidarite}</td></tr>
                   <tr><th scope="row" data-t="impot">Impôt</th><td data-cell="ts-impot">{ts-impot}</td></tr>
                   <tr class="net"><th scope="row" data-t="net">Net à payer</th><td data-cell="ts-net" class="off">{ts-net}</td></tr>
@@ -51,6 +51,7 @@
               <button type="button" class="stamp" id="go">Payer tout le monde</button>
               <p id="say" role="status" data-t="sayStart">Les deux programmes vont calculer 10 000 salaires, de {from} à {to}, ici, dans votre navigateur.</p>
             </div>
+            <p class="small" id="engine" role="status" data-t="engineIdle">Paie fictive : taux, plafond et salariés sont inventés. Le programme COBOL ({kilobytes} ko) se charge.</p>
           </div>
 
           <figure class="everyone">
@@ -64,7 +65,6 @@
             </div>
           </figure>
         </div>
-        <p class="small" id="engine" role="status" data-t="engineIdle">Paie fictive : taux, plafond et salariés sont inventés. Le programme COBOL ({kilobytes} ko) se charge.</p>
       </section>
 
       <section class="basalt" id="pierre">

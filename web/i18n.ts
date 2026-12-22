@@ -11,7 +11,7 @@ const english: Record<string, string> = {
   newNote: 'TypeScript. Same rules, written the way we would write them today.',
   brut: 'Gross salary',
   retraite: 'Pension',
-  complement: 'Top-up pension',
+  complement: 'Top-up<span class="wide"> pension</span>',
   solidarite: 'Solidarity',
   impot: 'Income tax',
   net: 'Net pay',

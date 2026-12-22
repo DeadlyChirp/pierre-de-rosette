@@ -33,7 +33,9 @@ export function startStone(): void {
       button.setAttribute('aria-expanded', String(item === chosen));
     }
   }
-  choose(items.find(({ rule }) => rule.id === 'complement')!.item);
+  // On a phone only the chosen rule shows its code, so the first one is open from the start.
+  const first = matchMedia('(max-width: 1020px)').matches ? RULES[0]!.id : 'complement';
+  choose(items.find(({ rule }) => rule.id === first)!.item);
   onLanguage(() => {
     for (const { rule, button } of items) button.textContent = t(rule.fr, rule.en);
     list.lang = lang;

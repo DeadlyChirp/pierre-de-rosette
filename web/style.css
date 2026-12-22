@@ -56,7 +56,7 @@ header button { font: 600 1rem/1 var(--text); color: var(--ink); background: non
 .question { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .slips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .slip { width: 100%; border-collapse: collapse; background: #fdfefa; border: 1.5px solid var(--ink); font-variant-numeric: tabular-nums; }
-.slip caption { text-align: left; padding: 0 2px 8px; font-size: 1rem; line-height: 1.3; color: var(--soft); min-height: 6.3em; }
+.slip caption { text-align: left; padding: 0 2px 8px; font-size: 1rem; line-height: 1.3; color: var(--soft); min-height: 4.8em; }
 .slip caption b { display: block; font: 600 1.2rem/1.25 var(--text); color: var(--ink); }
 .slip th { text-align: left; font-weight: 400; padding: 3px 0 3px 12px; }
 .slip td { text-align: right; padding: 3px 12px 3px 6px; font: 700 1.06rem/1.5 var(--print); white-space: nowrap; }
@@ -68,7 +68,7 @@ header button { font: 600 1rem/1 var(--text); color: var(--ink); background: non
 .off::after { content: ''; position: absolute; inset: 0 4px 2px auto; width: 3.6ch; background: url('./pencil.svg') center / 100% 100% no-repeat; pointer-events: none; }
 
 .act { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; }
-.act p { line-height: 1.4; min-height: 5.6em; max-width: 36em; }
+.act p { line-height: 1.4; min-height: 4.2em; max-width: 36em; }
 .stamp { font: 600 1.25rem/1.15 var(--text); color: var(--sheet); background: var(--ink); border: 0; border-radius: 3px; padding: 17px 24px; cursor: pointer; min-width: 11.4em; }
 .stamp:hover { background: #33402d; }
 .stamp:active { transform: translateY(2px); }
@@ -83,12 +83,13 @@ header button { font: 600 1rem/1 var(--text); color: var(--ink); background: non
 canvas { display: block; width: 100%; aspect-ratio: 1; cursor: crosshair; background: repeating-linear-gradient(90deg, #cfdcc9 0 5px, var(--sheet) 5px 6px); touch-action: manipulation; }
 figcaption { font-size: 1rem; line-height: 1.35; color: var(--soft); }
 .versions { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); background: #fdfefa; }
-.versions button { font: 400 1rem/1.2 var(--text); color: var(--ink); background: none; border: 0; padding: 8px 10px; cursor: pointer; text-align: left; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; align-items: baseline; }
+.versions button { font: 400 0.89rem/1.2 var(--text); color: var(--ink); background: none; border: 0; padding: 8px 10px; cursor: pointer; text-align: left; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; align-items: baseline; }
 .versions button + button { border-left: 1.5px solid var(--ink); }
-.versions b { font: 700 1.06rem/1.2 var(--print); }
+.versions b { font: 700 1rem/1.2 var(--print); }
 .versions button[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
 .versions button:disabled { cursor: default; }
-.small { font-size: 1rem; line-height: 1.4; color: var(--soft); }
+.small { font-size: 0.95rem; line-height: 1.4; color: var(--soft); max-width: 40em; }
+.tight { display: none; }
 
 /* The stone */
 .basalt { position: relative; margin-block: -1px; padding-block: 84px 92px; color: var(--carved); background: url('./basalt.svg'), linear-gradient(#2a2f33, var(--stone) 30%, var(--stone-deep)); clip-path: polygon(0 34px, 7% 22px, 16% 30px, 23% 8px, 38% 0, 61% 5px, 74% 0, 81% 21px, 90% 27px, 100% 58px, 100% calc(100% - 20px), 88% calc(100% - 6px), 71% 100%, 40% calc(100% - 9px), 22% 100%, 9% calc(100% - 22px), 0 calc(100% - 12px)); }
@@ -114,7 +115,7 @@ summary { font-weight: 600; cursor: pointer; padding: 8px 0; width: fit-content;
 /* The traps: lines of a report, not cards */
 #pieges, #casser, #prouver { padding-block: 76px 20px; }
 .traps { list-style: none; margin-top: 34px; border-top: 2px solid var(--ink); }
-.traps li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem) 9.5rem; gap: 10px 36px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--ink); }
+.traps li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem) 11rem; gap: 10px 36px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--ink); }
 .words p { max-width: 34em; margin-top: 4px; }
 .proof { border-collapse: collapse; width: 100%; line-height: 1.35; }
 .proof caption { text-align: left; font-weight: 600; padding-bottom: 5px; }
@@ -155,6 +156,9 @@ footer p + p { margin-top: 12px; }
 
 @media (max-width: 1020px) {
   .desk { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .question { display: contents; }
+  .question .small { order: 2; }
+  .everyone { order: 1; }
   .everyone { max-width: 600px; }
   .rules li { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
   .scripts { display: none; }
@@ -172,22 +176,27 @@ footer p + p { margin-top: 12px; }
   .opening { padding-block: 10px 22px; }
   header { gap: 12px; font-size: 0.89rem; }
   header button { font-size: 0.94rem; padding-block: 8px 3px; }
-  .desk { gap: 18px; padding-block: 12px; }
-  .question { gap: 14px; }
+  .desk { gap: 14px; padding-block: 12px; }
   .slips { gap: 7px; }
-  .slip caption { font-size: 0.84rem; line-height: 1.25; padding-bottom: 5px; min-height: 5.9em; }
+  .slip caption { font-size: 0.84rem; line-height: 1.25; padding-bottom: 5px; min-height: 5.6em; }
   .slip caption b { font-size: 1rem; }
   .slip th { padding: 1px 0 1px 6px; font-size: 0.85rem; }
   .slip td { padding: 1px 6px 1px 0; font-size: 0.87rem; }
   .off::after { right: 1px; }
   .slip tr:first-child > * { padding-top: 6px; }
   .slip tr:nth-child(5) > * { padding-bottom: 5px; }
-  .slip .net > * { padding-block: 5px; }
-  .slip .net td { font-size: 0.89rem; }
-  .slip .net th { font-size: 0.89rem; }
+  .slip tbody { display: grid; }
+  .slip tr { display: flex; justify-content: space-between; }
+  .slip .net { display: grid; border-top: 1.5px solid var(--ink); }
+  .slip .net > * { border: 0; }
+  .slip .net th { padding: 5px 6px 0; }
+  .slip .net td { font-size: 1.3rem; padding: 0 6px 4px; }
+  .wide { display: none; }
+  .tight { display: inline; }
   .act p { min-height: 0; font-size: 0.97rem; }
   .stamp { width: 100%; padding-block: 15px; }
-  .count { font-size: 1.06rem; gap: 10px; }
+  .count { font-size: 1rem; gap: 10px; }
+  .count output { font-size: 2.6rem; }
   .versions button { padding: 7px; font-size: 0.9rem; }
   .basalt { padding-block: 72px 76px; }
   #pieges, #casser, #prouver { padding-block: 52px 16px; }
